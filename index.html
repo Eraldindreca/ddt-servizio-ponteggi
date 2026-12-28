@@ -2,11 +2,11 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="DDT Ponteggi" />
-  <title>DDT — SERVIZIO PONTEGGI S.R.L.</title>
+  <meta name="apple-mobile-web-app-title" content="DDT" />
+  <title>DDT – SERVIZIO PONTEGGI S.R.L.</title>
   <style>
     :root {
       --primary: #111827;
@@ -16,713 +16,676 @@
       --card: #ffffff;
       --border: #cbd5e1;
       --muted: #64748b;
-      --ok: #16a34a;
-      --danger: #dc2626;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--primary);
-      padding-bottom: 88px;
+      padding-bottom: 40px;
     }
 
     /* Header App */
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--primary);
-      color: #fff;
-      padding: 12px 14px;
+    .app-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-info { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap; }
-    .brand-sub { font-size: 11px; color: #94a3b8; font-weight: 500; }
-
-    button {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--primary);
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+    .header-logo svg {
+      width: 145px;
+      height: auto;
+      display: block;
     }
-    button.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-    button.dark { background: var(--primary); border-color: var(--primary); color: #fff; }
-    button.danger { background: #fef2f2; border-color: #fecaca; color: var(--danger); }
-
-    /* Tabs */
-    nav.tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 10px 12px 0;
-      max-width: 960px;
-      margin: 0 auto;
+    .header-logo img {
+      max-height: 44px;
+      width: auto;
+      display: block;
     }
-    nav.tabs button {
-      padding: 10px 4px;
-      font-size: 12px;
-      border-radius: 10px;
-      border-color: transparent;
-      background: #e2e8f0;
-      color: #334155;
-    }
-    nav.tabs button.active {
+    .btn-print {
       background: var(--accent);
       color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
     }
 
-    main { max-width: 960px; margin: 10px auto 0; padding: 0 12px; }
-    section.panel { display: none; }
-    section.panel.active { display: block; }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 10px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--accent-soft);
+    }
 
+    .container {
+      max-width: 960px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      padding: 16px;
+      margin-bottom: 16px;
     }
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      color: #0f172a;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .badge-ok {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ok);
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-    }
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    input, select, textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 10px;
-      font-size: 14px;
+      margin: 0 0 12px 0;
+      font-size: 15px;
       color: var(--primary);
-      background: #fff;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--accent);
-      border-color: var(--accent);
-    }
-    textarea { min-height: 68px; resize: vertical; }
-
-    /* Lista Articoli */
-    .items-list { display: flex; flex-direction: column; gap: 8px; }
-    .item-row {
-      display: grid;
-      grid-template-columns: 1fr 72px 60px 38px;
-      gap: 6px;
-      align-items: center;
-      padding: 8px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-    }
-    .item-row input { padding: 7px 8px; font-size: 13px; }
-
-    /* Firme */
-    .sig-box {
-      border: 2px dashed var(--border);
-      border-radius: 10px;
-      background: #fff;
-      overflow: hidden;
-    }
-    canvas.sig { width: 100%; height: 150px; display: block; touch-action: none; }
-    .sig-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Anteprima & Stampa A4 */
-    .a4-wrap {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      color: #0f172a;
-      font-size: 12px;
-      line-height: 1.35;
-    }
-    .a4-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      border-bottom: 3px solid var(--primary);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-    .a4-brand { display: flex; align-items: center; gap: 12px; }
-    .a4-co-name { font-size: 16px; font-weight: 900; letter-spacing: 0.3px; }
-    .a4-co-sub { font-size: 11px; color: #475569; margin-top: 2px; }
-    .a4-doc-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      padding: 8px 12px;
-      min-width: 195px;
-    }
-    .a4-doc-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      white-space: nowrap;
-      font-size: 12px;
-      margin-bottom: 2px;
-    }
-    .a4-doc-row:last-child { margin-bottom: 0; }
-    .a4-info-grid {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
     }
-    @media (max-width: 520px) {
-      .a4-info-grid { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
-    .a4-panel {
-      border: 1px solid var(--border);
-      border-radius: 6px;
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    input, textarea, select {
+      width: 100%;
       padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Rullino Beni UI */
+    .rullino-header {
+      display: grid;
+      grid-template-columns: 1fr 78px 36px;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 0 4px 6px 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .rullino-row {
+      display: grid;
+      grid-template-columns: 1fr 78px 36px;
+      gap: 8px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .btn-del {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      height: 36px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add {
+      margin-top: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Anteprima logo impostazioni */
+    .settings-logo-preview {
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      display: inline-block;
       background: #fff;
     }
-    .a4-panel-title {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--accent);
-      letter-spacing: 0.4px;
-      margin-bottom: 4px;
+    .settings-logo-preview svg {
+      width: 84px;
+      height: auto;
+      display: block;
     }
-    .a4-table {
+    .settings-logo-preview img {
+      max-height: 80px;
+      width: auto;
+      display: block;
+    }
+
+    /* Foglio A4 */
+    .a4-wrapper {
+      overflow-x: auto;
+    }
+    .a4-page {
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 10mm;
+      border: 1px solid #cbd5e1;
+      color: #000;
+      font-size: 9.5px;
+      line-height: 1.25;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .ddt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1.5px solid #000;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .ddt-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ddt-brand-logo svg {
+      width: 44px;
+      height: 78px;
+      display: block;
+    }
+    .ddt-brand-logo img {
+      max-height: 78px;
+      width: auto;
+      display: block;
+    }
+    .ddt-brand-text {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.4px;
+    }
+    .ddt-brand-sub {
+      font-size: 8.5px;
+      font-weight: 400;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+    .ddt-title-box {
+      text-align: right;
+    }
+    .ddt-title-box h1 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
+    .ddt-title-box p {
+      margin: 2px 0 0 0;
+      font-size: 8px;
+    }
+
+    .ddt-info-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+    }
+    .ddt-info-grid td {
+      border: 1px solid #000;
+      padding: 4px 6px;
+      vertical-align: top;
+      font-size: 9px;
+    }
+    .field-lbl {
+      display: block;
+      font-size: 7px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 2px;
+    }
+
+    /* Tabella Beni 3 colonne - Q.tà compatta 5.5% */
+    .ddt-items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+    .ddt-items-table th,
+    .ddt-items-table td {
+      border: 1px solid #000;
+      padding: 3px 4px;
+      font-size: 8.5px;
+    }
+    .ddt-items-table th {
+      background: #f1f5f9;
+      font-size: 7.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: left;
+    }
+    .ddt-items-table th.col-qty,
+    .ddt-items-table td.col-qty {
+      width: 5.5%;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .ddt-items-table th.col-desc,
+    .ddt-items-table td.col-desc {
+      width: 27.83%;
+    }
+
+    .ddt-footer-grid {
       width: 100%;
       border-collapse: collapse;
       margin-top: 8px;
-      font-size: 11.5px;
     }
-    .a4-table th, .a4-table td {
-      border: 1px solid #cbd5e1;
-      padding: 6px 8px;
-      text-align: left;
+    .ddt-footer-grid td {
+      border: 1px solid #000;
+      padding: 5px 6px;
+      vertical-align: top;
+      height: 46px;
+      font-size: 8.5px;
     }
-    .a4-table th {
-      background: var(--primary);
-      color: #fff;
-      font-size: 10.5px;
-      text-transform: uppercase;
-    }
-    .a4-table td.num, .a4-table th.num { text-align: right; white-space: nowrap; }
-    .a4-sigs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .a4-sig-card {
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 8px;
-      min-height: 100px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .a4-sig-card img { max-height: 64px; max-width: 100%; object-fit: contain; margin-top: 6px; }
 
-    /* Bottom Bar */
-    .bottombar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      z-index: 50;
-    }
-    .bottombar button { flex: 1; max-width: 220px; }
-
+    /* Stampa */
     @media print {
+      @page { size: A4 portrait; margin: 0; }
       body { background: #fff; padding: 0; }
-      header.topbar, nav.tabs, .bottombar { display: none !important; }
-      main { max-width: none; margin: 0; padding: 0; }
-      section.panel { display: none !important; }
-      section#tab-print { display: block !important; }
-      .a4-wrap { border: none; border-radius: 0; padding: 0; }
-      .a4-info-grid { grid-template-columns: 1fr 1fr !important; }
-      @page { size: A4 portrait; margin: 10mm; }
+      .app-header, .tabs, #tab-dati, #tab-beni, #tab-impostazioni { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: none; }
+      #tab-anteprima { display: block !important; }
+      .a4-page {
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        width: 210mm;
+        min-height: 297mm;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <!-- Nuovo logo geometrico stile ponteggio -->
-      <svg width="36" height="36" viewBox="0 0 48 48" aria-label="Logo SP">
-        <rect x="2" y="2" width="44" height="44" rx="10" fill="#ea580c" />
-        <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
-          <line x1="14" y1="10" x2="14" y2="38" />
-          <line x1="34" y1="10" x2="34" y2="38" />
-          <line x1="14" y1="18" x2="34" y2="18" />
-          <line x1="14" y1="30" x2="34" y2="30" />
-          <line x1="14" y1="30" x2="34" y2="18" stroke-width="2.4" />
-        </g>
-      </svg>
-      <div class="brand-info">
-        <span class="brand-name" id="headerCoName">SERVIZIO PONTEGGI S.R.L.</span>
-        <span class="brand-sub">Documento di Trasporto (DDT)</span>
-      </div>
-    </div>
-    <button type="button" class="accent" onclick="switchTab('print'); setTimeout(()=>window.print(), 180);">Stampa A4</button>
+
+  <header class="app-header">
+    <div class="header-logo" id="headerLogo"></div>
+    <button class="btn-print" onclick="window.print()">Stampa / PDF A4</button>
   </header>
 
   <nav class="tabs">
-    <button type="button" class="active" data-tab="doc" onclick="switchTab('doc')">1. Dati</button>
-    <button type="button" data-tab="items" onclick="switchTab('items')">2. Articoli</button>
-    <button type="button" data-tab="signs" onclick="switchTab('signs')">3. Firme</button>
-    <button type="button" data-tab="print" onclick="switchTab('print')">4. Stampa</button>
+    <button class="tab-btn active" data-tab="tab-dati">1. Dati DDT</button>
+    <button class="tab-btn" data-tab="tab-beni">2. Rullino Beni</button>
+    <button class="tab-btn" data-tab="tab-anteprima">3. Anteprima A4</button>
+    <button class="tab-btn" data-tab="tab-impostazioni">4. Impostazioni</button>
   </nav>
 
-  <main>
-    <!-- TAB 1: DATI -->
-    <section id="tab-doc" class="panel active">
+  <main class="container">
+    <!-- TAB 1: DATI DDT -->
+    <section id="tab-dati" class="tab-panel active">
       <div class="card">
-        <h2>Estremi DDT <span class="badge-ok">Salvataggio auto</span></h2>
-        <div class="grid">
-          <label>Numero DDT <input id="ddtNumero" placeholder="es. 2026/001" /></label>
-          <label>Data <input id="ddtData" type="date" /></label>
-          <label>Causale trasporto
-            <select id="ddtCausale">
-              <option>Noleggio ponteggi</option>
-              <option>Reso da cantiere</option>
-              <option>Vendita materiali</option>
-              <option>Spostamento interno</option>
-              <option>Conto lavorazione</option>
+        <h2>Estremi Documento</h2>
+        <div class="grid-2">
+          <div>
+            <label for="ddtNum">Numero DDT</label>
+            <input id="ddtNum" type="text" placeholder="es. 001/2026" />
+          </div>
+          <div>
+            <label for="ddtDate">Data Documento</label>
+            <input id="ddtDate" type="date" />
+          </div>
+          <div>
+            <label for="causale">Causale del trasporto</label>
+            <input id="causale" type="text" value="Cantiere / Noleggio ponteggi" />
+          </div>
+          <div>
+            <label for="vettore">Trasporto a cura del</label>
+            <select id="vettore">
+              <option value="Mittente">Mittente</option>
+              <option value="Destinatario">Destinatario</option>
+              <option value="Vettore">Vettore</option>
             </select>
-          </label>
-          <label>Porto <input id="ddtPorto" placeholder="Franco / Assegnato" /></label>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <h2>Cliente e Cantiere</h2>
-        <div class="grid">
-          <label>Ragione sociale cliente <input id="cliNome" placeholder="Nome impresa o cliente" /></label>
-          <label>P.IVA / C.F. cliente <input id="cliPiva" placeholder="IT00000000000" /></label>
-          <label>Indirizzo cantiere <input id="canIndirizzo" placeholder="Via, Civico, CAP, Città" /></label>
-          <label>Referente / Tel. <input id="canReferente" placeholder="Nome e cellulare" /></label>
+        <h2>Destinatario & Destinazione</h2>
+        <div class="grid-2">
+          <div>
+            <label for="destNome">Destinatario (Ragione Sociale)</label>
+            <input id="destNome" type="text" placeholder="Nome azienda / cliente" />
+          </div>
+          <div>
+            <label for="destPiva">P.IVA / C.F. Destinatario</label>
+            <input id="destPiva" type="text" placeholder="00000000000" />
+          </div>
+          <div>
+            <label for="destInd">Indirizzo Destinatario</label>
+            <input id="destInd" type="text" placeholder="Via, n., CAP, Città" />
+          </div>
+          <div>
+            <label for="luogoDest">Luogo di Destinazione (Cantiere)</label>
+            <input id="luogoDest" type="text" placeholder="Indirizzo del cantiere" />
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <h2>Trasporto</h2>
-        <div class="grid">
-          <label>Vettore / Autista <input id="trVettore" placeholder="Nome autista o vettore" /></label>
-          <label>Targa mezzo <input id="trTarga" placeholder="es. GA000AA" /></label>
-          <label>Aspetto beni <input id="trAspetto" value="Bancali / Fasci" /></label>
-          <label>Peso totale (kg) <input id="trPeso" type="number" step="0.1" placeholder="0" /></label>
-        </div>
-        <label style="margin-top:10px;">Note <textarea id="ddtNote" placeholder="Orari accesso cantiere, note carico/scarico..."></textarea></label>
-      </div>
-
-      <div class="card">
-        <h2>Intestazione Aziendale (fissa)</h2>
-        <div class="grid">
-          <label>Ragione sociale <input id="coNome" value="SERVIZIO PONTEGGI S.R.L." /></label>
-          <label>Sede legale / operativa <input id="coSede" placeholder="Via..., CAP Roma (RM)" /></label>
-          <label>P.IVA / C.F. <input id="coPiva" placeholder="P.IVA..." /></label>
-          <label>Telefono / Email <input id="coContatti" placeholder="Tel / Email" /></label>
+        <h2>Note e Aspetto</h2>
+        <div class="grid-2">
+          <div>
+            <label for="aspetto">Aspetto esteriore dei beni</label>
+            <input id="aspetto" type="text" value="Sfusi / Pacchi" />
+          </div>
+          <div>
+            <label for="note">Note trasporto</label>
+            <input id="note" type="text" placeholder="Eventuali annotazioni..." />
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: ARTICOLI -->
-    <section id="tab-items" class="panel">
+    <!-- TAB 2: RULLINO BENI -->
+    <section id="tab-beni" class="tab-panel">
       <div class="card">
-        <h2>Aggiungi dal catalogo</h2>
-        <div class="grid">
-          <label>Cerca <input id="catalogSearch" placeholder="Cerca articolo..." oninput="renderCatalog()" /></label>
-          <label>Articolo <select id="catalogSelect"></select></label>
+        <h2>Rullino Beni</h2>
+        <div class="rullino-header">
+          <div>Descrizione articolo</div>
+          <div style="text-align:center;">Quantità</div>
+          <div></div>
         </div>
-        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-          <button type="button" class="accent" onclick="addCatalogItem()">+ Aggiungi voce</button>
-          <button type="button" class="dark" onclick="addCustomItem()">+ Riga libera</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Materiale inserito (<span id="rowsCount">0</span>)</h2>
-        <div id="itemsList" class="items-list"></div>
+        <div id="rullinoList"></div>
+        <button class="btn-add" onclick="addRullinoRow()">+ Aggiungi articolo</button>
       </div>
     </section>
 
-    <!-- TAB 3: FIRME -->
-    <section id="tab-signs" class="panel">
-      <div class="card">
-        <h2>Firma Mittente / Conducente</h2>
-        <div class="sig-box"><canvas id="sigMitt" class="sig"></canvas></div>
-        <div class="sig-footer">
-          <span>Firma con il dito nello spazio</span>
-          <button type="button" onclick="clearSig('mitt')">Cancella</button>
-        </div>
-      </div>
-      <div class="card">
-        <h2>Firma Destinatario / Ricevente</h2>
-        <div class="sig-box"><canvas id="sigDest" class="sig"></canvas></div>
-        <div class="sig-footer">
-          <span>Firma con il dito nello spazio</span>
-          <button type="button" onclick="clearSig('dest')">Cancella</button>
+    <!-- TAB 3: ANTEPRIMA A4 -->
+    <section id="tab-anteprima" class="tab-panel">
+      <div class="a4-wrapper">
+        <div class="a4-page" id="a4Preview">
+          <div class="ddt-top">
+            <div class="ddt-brand">
+              <div class="ddt-brand-logo" id="a4Logo"></div>
+              <div>
+                <div class="ddt-brand-text" id="a4MittName">SERVIZIO PONTEGGI S.R.L.</div>
+                <div class="ddt-brand-sub" id="a4MittInfo"></div>
+              </div>
+            </div>
+            <div class="ddt-title-box">
+              <h1>DOCUMENTO DI TRASPORTO (D.D.T.)</h1>
+              <p>D.P.R. 472 del 14/08/1996 – D.P.R. 696 del 21/12/1996</p>
+              <p style="margin-top:6px; font-size:10px;">
+                <strong>N°:</strong> <span id="outNum">—</span> &nbsp;|&nbsp;
+                <strong>Data:</strong> <span id="outDate">—</span>
+              </p>
+            </div>
+          </div>
+
+          <table class="ddt-info-grid">
+            <tr>
+              <td style="width:50%;">
+                <span class="field-lbl">Destinatario</span>
+                <strong id="outDestNome">—</strong><br />
+                <span id="outDestInd"></span><br />
+                <span id="outDestPiva"></span>
+              </td>
+              <td style="width:50%;">
+                <span class="field-lbl">Luogo di destinazione (Cantiere)</span>
+                <span id="outLuogoDest">—</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="field-lbl">Causale del trasporto</span>
+                <span id="outCausale"></span>
+              </td>
+              <td>
+                <span class="field-lbl">Trasporto a cura del</span>
+                <span id="outVettore"></span>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                <span class="field-lbl" style="display:inline;">Aspetto beni:</span>
+                <span id="outAspetto"></span>
+              </td>
+            </tr>
+          </table>
+
+          <table class="ddt-items-table">
+            <thead>
+              <tr>
+                <th class="col-desc">Descrizione articolo</th>
+                <th class="col-qty">Q.tà</th>
+                <th class="col-desc">Descrizione articolo</th>
+                <th class="col-qty">Q.tà</th>
+                <th class="col-desc">Descrizione articolo</th>
+                <th class="col-qty">Q.tà</th>
+              </tr>
+            </thead>
+            <tbody id="a4TableBody"></tbody>
+          </table>
+
+          <table class="ddt-footer-grid">
+            <tr>
+              <td style="width:33.3%;">
+                <span class="field-lbl">Firma Conducente / Vettore</span>
+              </td>
+              <td style="width:33.3%;">
+                <span class="field-lbl">Firma Mittente</span>
+              </td>
+              <td style="width:33.3%;">
+                <span class="field-lbl">Firma Destinatario</span>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="3" style="height:36px;">
+                <span class="field-lbl">Annotazioni</span>
+                <span id="outNote"></span>
+              </td>
+            </tr>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: STAMPA A4 -->
-    <section id="tab-print" class="panel">
-      <div class="a4-wrap" id="a4Preview"></div>
+    <!-- TAB 4: IMPOSTAZIONI -->
+    <section id="tab-impostazioni" class="tab-panel">
+      <div class="card">
+        <h2>Dati Mittente & Logo Aziendale</h2>
+        <div class="grid-2">
+          <div>
+            <label for="mittName">Ragione Sociale Mittente</label>
+            <input id="mittName" type="text" value="SERVIZIO PONTEGGI S.R.L." />
+          </div>
+          <div>
+            <label for="mittInfo">Indirizzo / P.IVA / Contatti</label>
+            <textarea id="mittInfo" rows="2">Roma (RM) – Tel. / Email / P.IVA</textarea>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label for="logoUpload">Carica logo personalizzato (opzionale)</label>
+          <input id="logoUpload" type="file" accept="image/*" />
+          <div class="settings-logo-preview" id="settingsLogo"></div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <div class="bottombar">
-    <button type="button" onclick="newDdt()">Nuovo</button>
-    <button type="button" onclick="exportJson()">Backup</button>
-    <button type="button" class="accent" onclick="switchTab('print')">Anteprima A4</button>
-  </div>
-
   <script>
-    const KEY = 'ddt_servizio_ponteggi_v2';
+    const defaultSvgLogo = `
+      <svg viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="108" height="168" rx="10" fill="#111827"/>
+        <rect x="20" y="22" width="10" height="106" fill="#ea580c"/>
+        <rect x="90" y="22" width="10" height="106" fill="#ea580c"/>
+        <rect x="20" y="42" width="80" height="8" fill="#ffffff"/>
+        <rect x="20" y="76" width="80" height="8" fill="#ffffff"/>
+        <rect x="20" y="110" width="80" height="8" fill="#ffffff"/>
+        <line x1="25" y1="46" x2="95" y2="80" stroke="#ea580c" stroke-width="5"/>
+        <line x1="95" y1="46" x2="25" y2="80" stroke="#ea580c" stroke-width="5"/>
+        <text x="60" y="148" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="800">SERVIZIO</text>
+        <text x="60" y="164" text-anchor="middle" fill="#ea580c" font-family="Arial, sans-serif" font-size="12" font-weight="800">PONTEGGI</text>
+      </svg>`;
 
-    const CATALOG = [
-      ['PT-01','Telaio a portale zincato H 2,00 m','pz'],
-      ['PT-02','Telaio a portale zincato H 1,00 m','pz'],
-      ['PT-03','Corrente orizzontale 1,80 m','pz'],
-      ['PT-04','Diagonale di controventatura 1,80 m','pz'],
-      ['PT-05','Tavola metallica antiscivolo 1,80 m','pz'],
-      ['PT-06','Tavola con botola e scala 1,80 m','pz'],
-      ['PT-07','Fermapiede zincato 1,80 m','pz'],
-      ['PT-08','Basamento a vite regolabile 0,60 m','pz'],
-      ['PT-09','Giunto ortogonale fisso','pz'],
-      ['PT-10','Giunto girevole','pz'],
-      ['PT-11','Tubo inocenti zincato 2,00 m','pz'],
-      ['PT-12','Tubo inocenti zincato 3,00 m','pz'],
-      ['PT-13','Ancoraggio a parete con golfare','pz'],
-      ['PT-14','Mantovana parasassi zincata','pz'],
-      ['PT-15','Spina a verme per telai','pz'],
-      ['PT-16','Cavalletti regolabili','pz']
-    ].map(([code, name, um]) => ({ code, name, um }));
+    const headerSvgLogo = `
+      <svg viewBox="0 0 290 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="62" height="62" rx="10" fill="#111827"/>
+        <rect x="16" y="14" width="6" height="42" fill="#ea580c"/>
+        <rect x="48" y="14" width="6" height="42" fill="#ea580c"/>
+        <rect x="16" y="26" width="38" height="5" fill="#ffffff"/>
+        <rect x="16" y="42" width="38" height="5" fill="#ffffff"/>
+        <text x="80" y="34" fill="#111827" font-family="Arial, sans-serif" font-size="22" font-weight="800">SERVIZIO srl</text>
+        <text x="80" y="56" fill="#ea580c" font-family="Arial, sans-serif" font-size="20" font-weight="800">PONTEGGI</text>
+      </svg>`;
 
-    const FIELDS = [
-      'ddtNumero','ddtData','ddtCausale','ddtPorto',
-      'cliNome','cliPiva','canIndirizzo','canReferente',
-      'trVettore','trTarga','trAspetto','trPeso','ddtNote',
-      'coNome','coSede','coPiva','coContatti'
+    let customLogoDataUrl = localStorage.getItem("ddt_custom_logo") || "";
+
+    function renderLogos() {
+      const hEl = document.getElementById("headerLogo");
+      const sEl = document.getElementById("settingsLogo");
+      const aEl = document.getElementById("a4Logo");
+      if (customLogoDataUrl) {
+        hEl.innerHTML = `<img src="${customLogoDataUrl}" alt="Logo" />`;
+        sEl.innerHTML = `<img src="${customLogoDataUrl}" alt="Logo" />`;
+        aEl.innerHTML = `<img src="${customLogoDataUrl}" alt="Logo" />`;
+      } else {
+        hEl.innerHTML = headerSvgLogo;
+        sEl.innerHTML = defaultSvgLogo;
+        aEl.innerHTML = defaultSvgLogo;
+      }
+    }
+
+    document.getElementById("logoUpload").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        customLogoDataUrl = ev.target.result;
+        localStorage.setItem("ddt_custom_logo", customLogoDataUrl);
+        renderLogos();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "tab-anteprima") updatePreview();
+      });
+    });
+
+    // Rullino Beni
+    const items = [
+      { desc: "Telaio a H cm 180", qty: "" },
+      { desc: "Correnti cm 180", qty: "" },
+      { desc: "Diagonali cm 180", qty: "" },
+      { desc: "Tavole metalliche cm 180", qty: "" },
+      { desc: "Basette regolabili", qty: "" },
+      { desc: "Giunti ortogonali", qty: "" },
+      { desc: "Giunti girevoli", qty: "" },
+      { desc: "Fermapiede cm 180", qty: "" },
+      { desc: "Botola con scala", qty: "" }
     ];
 
-    let state = {
-      fields: {
-        ddtData: new Date().toISOString().slice(0,10),
-        trAspetto: 'Bancali / Fasci',
-        coNome: 'SERVIZIO PONTEGGI S.R.L.'
-      },
-      items: [],
-      sigs: { mitt: '', dest: '' }
-    };
-
-    function formatDateIT(iso) {
-      if (!iso || !iso.includes('-')) return iso || '—';
-      const [y, m, d] = iso.split('-');
-      return `${d}/${m}/${y}`;
-    }
-
-    function load() {
-      try {
-        const raw = localStorage.getItem(KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          state = {
-            fields: { ...state.fields, ...(p.fields || {}) },
-            items: Array.isArray(p.items) ? p.items : [],
-            sigs: { mitt: '', dest: '', ...(p.sigs || {}) }
-          };
-        }
-      } catch(e) {}
-      FIELDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (state.fields[id] !== undefined) el.value = state.fields[id];
-        el.oninput = () => { state.fields[id] = el.value; save(); };
-        el.onchange = () => { state.fields[id] = el.value; save(); };
+    function renderRullino() {
+      const list = document.getElementById("rullinoList");
+      list.innerHTML = "";
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "rullino-row";
+        row.innerHTML = `
+          <input type="text" value="${item.desc.replace(/"/g, '&quot;')}" oninput="items[${idx}].desc = this.value" placeholder="Descrizione articolo" />
+          <input type="text" value="${item.qty}" oninput="items[${idx}].qty = this.value" placeholder="Q.tà" style="text-align:center;" />
+          <button class="btn-del" onclick="removeRullinoRow(${idx})" title="Rimuovi">×</button>
+        `;
+        list.appendChild(row);
       });
-      renderCatalog();
-      renderItems();
-      renderA4();
     }
 
-    function save() {
-      FIELDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) state.fields[id] = el.value;
-      });
-      const hName = document.getElementById('headerCoName');
-      if (hName) hName.textContent = state.fields.coNome || 'SERVIZIO PONTEGGI S.R.L.';
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
-      renderA4();
+    function addRullinoRow() {
+      items.push({ desc: "", qty: "" });
+      renderRullino();
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('tab-' + tab)?.classList.add('active');
-      if (tab === 'signs') { resizeCanvases(); restoreSigs(); }
-      if (tab === 'print') { renderA4(); }
+    function removeRullinoRow(idx) {
+      items.splice(idx, 1);
+      renderRullino();
     }
 
-    function renderCatalog() {
-      const q = (document.getElementById('catalogSearch')?.value || '').toLowerCase().trim();
-      const sel = document.getElementById('catalogSelect');
-      if (!sel) return;
-      const list = CATALOG.filter(x => x.name.toLowerCase().includes(q) || x.code.toLowerCase().includes(q));
-      sel.innerHTML = list.map(x => `<option value="${x.code}">${x.code} — ${x.name}</option>`).join('');
-    }
+    function updatePreview() {
+      document.getElementById("a4MittName").textContent = document.getElementById("mittName").value;
+      document.getElementById("a4MittInfo").innerText = document.getElementById("mittInfo").value;
+      document.getElementById("outNum").textContent = document.getElementById("ddtNum").value || "—";
+      const d = document.getElementById("ddtDate").value;
+      document.getElementById("outDate").textContent = d ? d.split("-").reverse().join("/") : "—";
+      document.getElementById("outCausale").textContent = document.getElementById("causale").value;
+      document.getElementById("outVettore").textContent = document.getElementById("vettore").value;
+      document.getElementById("outAspetto").textContent = document.getElementById("aspetto").value;
+      document.getElementById("outDestNome").textContent = document.getElementById("destNome").value || "—";
+      document.getElementById("outDestInd").textContent = document.getElementById("destInd").value;
+      const piva = document.getElementById("destPiva").value;
+      document.getElementById("outDestPiva").textContent = piva ? "P.IVA / C.F.: " + piva : "";
+      document.getElementById("outLuogoDest").textContent = document.getElementById("luogoDest").value || "—";
+      document.getElementById("outNote").textContent = document.getElementById("note").value;
 
-    function addCatalogItem() {
-      const code = document.getElementById('catalogSelect')?.value;
-      const it = CATALOG.find(x => x.code === code) || CATALOG[0];
-      state.items.push({ code: it.code, desc: it.name, qty: 1, um: it.um });
-      save(); renderItems();
-    }
-
-    function addCustomItem() {
-      state.items.push({ code: 'LIB', desc: '', qty: 1, um: 'pz' });
-      save(); renderItems();
-    }
-
-    function renderItems() {
-      const el = document.getElementById('itemsList');
-      const cnt = document.getElementById('rowsCount');
-      if (cnt) cnt.textContent = state.items.length;
-      if (!el) return;
-      if (!state.items.length) {
-        el.innerHTML = '<div style="font-size:12px;color:#64748b;">Nessun articolo inserito.</div>';
-        return;
+      // Tabella A4 su 3 colonne (es. 24 righe)
+      const tbody = document.getElementById("a4TableBody");
+      tbody.innerHTML = "";
+      const totalRows = Math.max(20, Math.ceil(items.length / 3));
+      for (let r = 0; r < totalRows; r++) {
+        const c1 = items[r] || { desc: "", qty: "" };
+        const c2 = items[r + totalRows] || { desc: "", qty: "" };
+        const c3 = items[r + totalRows * 2] || { desc: "", qty: "" };
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="col-desc">${c1.desc}</td>
+          <td class="col-qty">${c1.qty}</td>
+          <td class="col-desc">${c2.desc}</td>
+          <td class="col-qty">${c2.qty}</td>
+          <td class="col-desc">${c3.desc}</td>
+          <td class="col-qty">${c3.qty}</td>
+        `;
+        tbody.appendChild(tr);
       }
-      el.innerHTML = state.items.map((it, i) => `
-        <div class="item-row">
-          <input value="${escAttr(it.desc)}" placeholder="Descrizione" oninput="state.items[${i}].desc=this.value;save();" />
-          <input type="number" step="0.01" value="${it.qty}" oninput="state.items[${i}].qty=this.value;save();" />
-          <input value="${escAttr(it.um)}" oninput="state.items[${i}].um=this.value;save();" />
-          <button type="button" class="danger" onclick="state.items.splice(${i},1);save();renderItems();">✕</button>
-        </div>
-      `).join('');
     }
 
-    function setupSig(id, key) {
-      const c = document.getElementById(id);
-      const ctx = c.getContext('2d');
-      let draw = false, last = null;
-      const pos = e => {
-        const r = c.getBoundingClientRect();
-        const t = e.touches ? e.touches[0] : e;
-        return { x: t.clientX - r.left, y: t.clientY - r.top };
-      };
-      const start = e => { draw = true; last = pos(e); e.preventDefault(); };
-      const move = e => {
-        if (!draw) return;
-        const p = pos(e);
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2.4;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(last.x, last.y);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-        last = p;
-        e.preventDefault();
-      };
-      const end = () => {
-        if (!draw) return;
-        draw = false;
-        state.sigs[key] = c.toDataURL('image/png');
-        save();
-      };
-      c.addEventListener('pointerdown', start);
-      c.addEventListener('pointermove', move);
-      window.addEventListener('pointerup', end);
-      c.addEventListener('touchstart', start, { passive: false });
-      c.addEventListener('touchmove', move, { passive: false });
-      c.addEventListener('touchend', end);
-    }
-
-    function resizeCanvases() {
-      ['sigMitt','sigDest'].forEach(id => {
-        const c = document.getElementById(id);
-        const r = c.getBoundingClientRect();
-        if (!r.width) return;
-        const dpr = window.devicePixelRatio || 1;
-        c.width = r.width * dpr;
-        c.height = r.height * dpr;
-        c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-      });
-    }
-
-    function restoreSigs() {
-      [['sigMitt','mitt'],['sigDest','dest']].forEach(([id, key]) => {
-        const c = document.getElementById(id);
-        const ctx = c.getContext('2d');
-        ctx.clearRect(0, 0, c.width, c.height);
-        if (state.sigs[key]) {
-          const img = new Image();
-          img.onload = () => ctx.drawImage(img, 0, 0, c.clientWidth, c.clientHeight);
-          img.src = state.sigs[key];
-        }
-      });
-    }
-
-    function clearSig(key) {
-      state.sigs[key] = '';
-      save();
-      restoreSigs();
-    }
-
-    function renderA4() {
-      const f = state.fields;
-      const rows = state.items.length
-        ? state.items.map((it, i) => `
-          <tr>
-            <td class="num">${i+1}</td>
-            <td>${esc(it.code)}</td>
-            <td>${esc(it.desc)}</td>
-            <td class="num">${esc(it.qty)}</td>
-            <td>${esc(it.um)}</td>
-          </tr>`).join('')
-        : '<tr><td colspan="5" style="color:#64748b;text-align:center;">Nessun articolo inserito</td></tr>';
-
-      document.getElementById('a4Preview').innerHTML = `
-        <div class="a4-top">
-          <div class="a4-brand">
-            <svg width="46" height="46" viewBox="0 0 48 48">
-              <rect x="2" y="2" width="44" height="44" rx="10" fill="#ea580c" />
-              <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
-                <line x1="14" y1="10" x2="14" y2="38" />
-                <line x1="34" y1="10" x2="34" y2="38" />
-                <line x1="14" y1="18" x2="34" y2="18" />
-                <line x1="14" y1="30" x2="34" y2="30" />
-                <line x1="14" y1="30" x2="34" y2="18" stroke-width="2.4" />
-              </g>
-            </svg>
-            <div>
-              <div class="a4-co-name">${esc(f.coNome || 'SERVIZIO PONTEGGI S.R.L.')}</div>
-              <div class="a4-co-sub">Documento di Trasporto (D.P.R. 472/96)</div>
-              ${f.coSede ? `<div class="a4-co-sub">${esc(f.coSede)}</div>` : ''}
-              ${f.coPiva || f.coContatti ? `<div class="a4-co-sub">${esc([f.coPiva, f.coContatti].filter(Boolean).join(' • '))}</div>` : ''}
-            </div>
-          </div>
-          <div class="a4-doc-box">
-            <div class="a4-doc-row"><strong>DDT N.:</strong><span>${esc(f.ddtNumero || '—')}</span></div>
-            <div class="a4-doc-row"><strong>Data:</strong><span>${formatDateIT(f.ddtData)}</span></div>
-            <div class="a4-doc-row"><strong>Causale:</strong><span>${esc(f.ddtCausale || '—')}</span></div>
-            <div class="a4-doc-row"><strong>Porto:</strong><span>${esc(f.ddtPorto || '—')}</span></div>
-          </div>
-        </div>
-
-        <div class="a4-info-grid">
-          <div class="a4-panel">
-            <div class="a4-panel-title">Cliente</div>
-            <div><strong>${esc(f.cliNome || '—')}</strong></div>
-            <div>P.IVA / C.F.: ${esc(f.cliPiva || '—')}</div>
-          </div>
-          <div class="a4-panel">
-            <div class="a4-panel-title">Destinazione Cantiere</div>
-            <div>${esc(f.canIndirizzo || '—')}</div>
-            <div>Ref.: ${esc(f.canReferente || '—')}</div>
-          </div>
-        </div>
-
-        <div class="a4-panel" style="margin-bottom:10px;">
-          <div class="a4-panel-title">Trasporto</div>
-          <div><strong>Vettore/Autista:</strong> ${esc(f.trVettore || '—')} &nbsp;•&nbsp; <strong>Targa:</strong> ${esc(f.trTarga || '—')} &nbsp;•&nbsp; <strong>Aspetto:</strong> ${esc(f.trAspetto || '—')} &nbsp;•&nbsp; <strong>Peso:</strong> ${esc(f.trPeso || '0')} kg</div>
-        </div>
-
-        <table class="a4-table">
-          <thead><tr><th class="num">#</th><th>Cod.</th><th>Descrizione</th><th class="num">Q.tà</th><th>U.M.</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-
-        ${f.ddtNote ? `<div class="a4-panel" style="margin-top:10px;"><div class="a4-panel-title">Note</div><div>${esc(f.ddtNote)}</div></div>` : ''}
-
-        <div class="a4-sigs">
-          <div class="a4-sig-card"><strong>Firma Mittente / Conducente</strong>${state.sigs.mitt ? `<img src="${state.sigs.mitt}" alt="Firma mittente" />` : ''}</div>
-          <div class="a4-sig-card"><strong>Firma Destinatario / Ricevente</strong>${state.sigs.dest ? `<img src="${state.sigs.dest}" alt="Firma destinatario" />` : ''}</div>
-        </div>
-      `;
-    }
-
-    function exportJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ddt_${state.fields.ddtNumero || 'bozza'}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function newDdt() {
-      if (!confirm('Vuoi azzerare i dati del DDT corrente? I dati fissi dell’azienda restano salvati.')) return;
-      const keep = { coNome: state.fields.coNome, coSede: state.fields.coSede, coPiva: state.fields.coPiva, coContatti: state.fields.coContatti };
-      state = { fields: { ...keep, ddtData: new Date().toISOString().slice(0,10), trAspetto: 'Bancali / Fasci' }, items: [], sigs: { mitt: '', dest: '' } };
-      save(); load();
-    }
-
-    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-    function escAttr(s) { return esc(s); }
-
-    setupSig('sigMitt', 'mitt');
-    setupSig('sigDest', 'dest');
-    load();
+    // Init
+    document.getElementById("ddtDate").valueAsDate = new Date();
+    renderLogos();
+    renderRullino();
+    updatePreview();
   </script>
 </body>
 </html>
