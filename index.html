@@ -4,203 +4,344 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DDT Ponteggi" />
   <title>DDT — SERVIZIO PONTEGGI S.R.L.</title>
   <style>
     :root {
-      --brand: #FF3B00;
-      --brand-dark: #cc2f00;
-      --ink: #14171a;
-      --muted: #5c6570;
-      --bg: #f3f4f6;
+      --primary: #111827;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --line: #d6dbe0;
-      --ok: #15803d;
+      --border: #cbd5e1;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --danger: #dc2626;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 92px;
+      color: var(--primary);
+      padding-bottom: 88px;
     }
-    header.app-header {
+
+    /* Header App */
+    header.topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: #fff;
-      border-bottom: 2px solid var(--brand);
-      padding: 10px 14px;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
-    .brand-title { font-weight: 800; font-size: 13px; letter-spacing: 0.4px; color: var(--ink); }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
-    button, .btn {
-      border: 1px solid var(--line);
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-info { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: #94a3b8; font-weight: 500; }
+
+    button {
+      border: 1px solid var(--border);
       background: #fff;
-      color: var(--ink);
+      color: var(--primary);
       border-radius: 9px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
-    button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-    button.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    button.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.dark { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.danger { background: #fef2f2; border-color: #fecaca; color: var(--danger); }
+
+    /* Tabs */
     nav.tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      padding: 10px 14px 0;
-      max-width: 980px;
+      padding: 10px 12px 0;
+      max-width: 960px;
       margin: 0 auto;
     }
-    nav.tabs button { padding: 10px 6px; font-size: 12px; }
-    nav.tabs button.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+    nav.tabs button {
+      padding: 10px 4px;
+      font-size: 12px;
+      border-radius: 10px;
+      border-color: transparent;
+      background: #e2e8f0;
+      color: #334155;
     }
-    main { max-width: 980px; margin: 10px auto 0; padding: 0 14px; }
+    nav.tabs button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    main { max-width: 960px; margin: 10px auto 0; padding: 0 12px; }
     section.panel { display: none; }
     section.panel.active { display: block; }
+
     .card {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
-    .card h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge-ok {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ok);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
     input, select, textarea {
       width: 100%;
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 9px 10px;
       font-size: 14px;
-      color: var(--ink);
+      color: var(--primary);
       background: #fff;
     }
-    textarea { min-height: 70px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+    textarea { min-height: 68px; resize: vertical; }
+
+    /* Lista Articoli */
     .items-list { display: flex; flex-direction: column; gap: 8px; }
     .item-row {
       display: grid;
-      grid-template-columns: 1fr 78px 66px 38px;
-      gap: 8px;
+      grid-template-columns: 1fr 72px 60px 38px;
+      gap: 6px;
       align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 10px;
       padding: 8px;
-      background: #fafafa;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
     }
     .item-row input { padding: 7px 8px; font-size: 13px; }
-    .sig-wrap { border: 1.5px dashed var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
-    canvas.sig { width: 100%; height: 150px; display: block; touch-action: none; }
-    .sig-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-    .status-pill { font-size: 12px; color: var(--ok); font-weight: 700; }
 
-    /* Anteprima & Stampa A4 */
-    .a4-sheet {
+    /* Firme */
+    .sig-box {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
       background: #fff;
-      color: #111;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 20px;
-      font-size: 12px;
+      overflow: hidden;
     }
-    .a4-head {
+    canvas.sig { width: 100%; height: 150px; display: block; touch-action: none; }
+    .sig-footer {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Anteprima & Stampa A4 */
+    .a4-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      color: #0f172a;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .a4-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
-      border-bottom: 2.5px solid var(--brand);
+      gap: 14px;
+      border-bottom: 3px solid var(--primary);
       padding-bottom: 12px;
       margin-bottom: 14px;
     }
-    .a4-logo-box { display: flex; align-items: flex-start; gap: 10px; }
-    .a4-company-meta { transform: translateY(15px); line-height: 1.3; }
-    .a4-company-name { font-size: 15px; font-weight: 900; letter-spacing: 0.4px; }
-    .a4-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    .a4-table th, .a4-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
-    .a4-table th { background: #f8fafc; font-size: 11px; }
-    .a4-sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
-    .a4-sig-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; min-height: 105px; }
-    .a4-sig-box img { max-height: 70px; max-width: 100%; display: block; margin-top: 6px; }
+    .a4-brand { display: flex; align-items: center; gap: 12px; }
+    .a4-co-name { font-size: 16px; font-weight: 900; letter-spacing: 0.3px; }
+    .a4-co-sub { font-size: 11px; color: #475569; margin-top: 2px; }
+    .a4-doc-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 12px;
+      min-width: 195px;
+    }
+    .a4-doc-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      white-space: nowrap;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .a4-doc-row:last-child { margin-bottom: 0; }
+    .a4-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) {
+      .a4-info-grid { grid-template-columns: 1fr; }
+    }
+    .a4-panel {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+    }
+    .a4-panel-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 11.5px;
+    }
+    .a4-table th, .a4-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .a4-table th {
+      background: var(--primary);
+      color: #fff;
+      font-size: 10.5px;
+      text-transform: uppercase;
+    }
+    .a4-table td.num, .a4-table th.num { text-align: right; white-space: nowrap; }
+    .a4-sigs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .a4-sig-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .a4-sig-card img { max-height: 64px; max-width: 100%; object-fit: contain; margin-top: 6px; }
 
-    .bottom-bar {
+    /* Bottom Bar */
+    .bottombar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
       background: rgba(255,255,255,0.96);
       backdrop-filter: blur(8px);
-      border-top: 1px solid var(--line);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       display: flex;
       gap: 8px;
       justify-content: center;
-      z-index: 40;
+      z-index: 50;
     }
-    .bottom-bar button { flex: 1; max-width: 240px; }
+    .bottombar button { flex: 1; max-width: 220px; }
 
     @media print {
       body { background: #fff; padding: 0; }
-      header.app-header, nav.tabs, .bottom-bar, .no-print { display: none !important; }
+      header.topbar, nav.tabs, .bottombar { display: none !important; }
       main { max-width: none; margin: 0; padding: 0; }
       section.panel { display: none !important; }
       section#tab-print { display: block !important; }
-      .a4-sheet { border: none; padding: 0; }
+      .a4-wrap { border: none; border-radius: 0; padding: 0; }
+      .a4-info-grid { grid-template-columns: 1fr 1fr !important; }
       @page { size: A4 portrait; margin: 10mm; }
     }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="brand-lockup">
-      <svg width="42" height="42" viewBox="0 0 64 64" aria-label="Logo Servizio Ponteggi">
-        <g fill="none" stroke="#FF3B00" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="miter">
-          <path d="M16 54V12h32v14H24v12h24v16" />
+  <header class="topbar">
+    <div class="brand">
+      <!-- Nuovo logo geometrico stile ponteggio -->
+      <svg width="36" height="36" viewBox="0 0 48 48" aria-label="Logo SP">
+        <rect x="2" y="2" width="44" height="44" rx="10" fill="#ea580c" />
+        <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+          <line x1="14" y1="10" x2="14" y2="38" />
+          <line x1="34" y1="10" x2="34" y2="38" />
+          <line x1="14" y1="18" x2="34" y2="18" />
+          <line x1="14" y1="30" x2="34" y2="30" />
+          <line x1="14" y1="30" x2="34" y2="18" stroke-width="2.4" />
         </g>
       </svg>
-      <div class="brand-text">
-        <span class="brand-title">SERVIZIO PONTEGGI S.R.L.</span>
+      <div class="brand-info">
+        <span class="brand-name" id="headerCoName">SERVIZIO PONTEGGI S.R.L.</span>
         <span class="brand-sub">Documento di Trasporto (DDT)</span>
       </div>
     </div>
-    <div class="header-actions">
-      <button type="button" class="primary" onclick="switchTab('print'); setTimeout(()=>window.print(),150);">Stampa A4</button>
-    </div>
+    <button type="button" class="accent" onclick="switchTab('print'); setTimeout(()=>window.print(), 180);">Stampa A4</button>
   </header>
 
-  <nav class="tabs" aria-label="Sezioni DDT">
-    <button type="button" class="active" data-tab="doc" onclick="switchTab('doc')">1. Dati DDT</button>
+  <nav class="tabs">
+    <button type="button" class="active" data-tab="doc" onclick="switchTab('doc')">1. Dati</button>
     <button type="button" data-tab="items" onclick="switchTab('items')">2. Articoli</button>
     <button type="button" data-tab="signs" onclick="switchTab('signs')">3. Firme</button>
-    <button type="button" data-tab="print" onclick="switchTab('print')">4. Anteprima A4</button>
+    <button type="button" data-tab="print" onclick="switchTab('print')">4. Stampa</button>
   </nav>
 
   <main>
+    <!-- TAB 1: DATI -->
     <section id="tab-doc" class="panel active">
       <div class="card">
-        <h2>Testata DDT <span class="status-pill" id="saveStatus">Salvato in locale</span></h2>
+        <h2>Estremi DDT <span class="badge-ok">Salvataggio auto</span></h2>
         <div class="grid">
           <label>Numero DDT <input id="ddtNumero" placeholder="es. 2026/001" /></label>
           <label>Data <input id="ddtData" type="date" /></label>
           <label>Causale trasporto
             <select id="ddtCausale">
               <option>Noleggio ponteggi</option>
-              <option>Vendita materiali</option>
               <option>Reso da cantiere</option>
-              <option>Conto lavorazione</option>
+              <option>Vendita materiali</option>
               <option>Spostamento interno</option>
+              <option>Conto lavorazione</option>
             </select>
           </label>
           <label>Porto <input id="ddtPorto" placeholder="Franco / Assegnato" /></label>
@@ -208,145 +349,166 @@
       </div>
 
       <div class="card">
-        <h2>Cliente e Destinazione Cantiere</h2>
+        <h2>Cliente e Cantiere</h2>
         <div class="grid">
-          <label>Ragione sociale cliente <input id="cliNome" placeholder="Impresa / Committente" /></label>
-          <label>P.IVA / C.F. <input id="cliPiva" placeholder="IT00000000000" /></label>
-          <label>Indirizzo cantiere <input id="canIndirizzo" placeholder="Via / Piazza, Civico, CAP, Città" /></label>
-          <label>Referente / Telefono <input id="canReferente" placeholder="Nome / Cellulare" /></label>
+          <label>Ragione sociale cliente <input id="cliNome" placeholder="Nome impresa o cliente" /></label>
+          <label>P.IVA / C.F. cliente <input id="cliPiva" placeholder="IT00000000000" /></label>
+          <label>Indirizzo cantiere <input id="canIndirizzo" placeholder="Via, Civico, CAP, Città" /></label>
+          <label>Referente / Tel. <input id="canReferente" placeholder="Nome e cellulare" /></label>
         </div>
       </div>
 
       <div class="card">
-        <h2>Trasporto e Colli</h2>
+        <h2>Trasporto</h2>
         <div class="grid">
-          <label>Vettore / Autista <input id="trVettore" placeholder="Nome autista o ditta" /></label>
+          <label>Vettore / Autista <input id="trVettore" placeholder="Nome autista o vettore" /></label>
           <label>Targa mezzo <input id="trTarga" placeholder="es. GA000AA" /></label>
-          <label>Aspetto esteriore beni <input id="trAspetto" value="Bancali / Fasci / Casse" /></label>
+          <label>Aspetto beni <input id="trAspetto" value="Bancali / Fasci" /></label>
           <label>Peso totale (kg) <input id="trPeso" type="number" step="0.1" placeholder="0" /></label>
         </div>
-        <label style="margin-top:10px;">Note aggiuntive <textarea id="ddtNote" placeholder="Accessi cantiere, orari, avvertenze..."></textarea></label>
+        <label style="margin-top:10px;">Note <textarea id="ddtNote" placeholder="Orari accesso cantiere, note carico/scarico..."></textarea></label>
+      </div>
+
+      <div class="card">
+        <h2>Intestazione Aziendale (fissa)</h2>
+        <div class="grid">
+          <label>Ragione sociale <input id="coNome" value="SERVIZIO PONTEGGI S.R.L." /></label>
+          <label>Sede legale / operativa <input id="coSede" placeholder="Via..., CAP Roma (RM)" /></label>
+          <label>P.IVA / C.F. <input id="coPiva" placeholder="P.IVA..." /></label>
+          <label>Telefono / Email <input id="coContatti" placeholder="Tel / Email" /></label>
+        </div>
       </div>
     </section>
 
+    <!-- TAB 2: ARTICOLI -->
     <section id="tab-items" class="panel">
       <div class="card">
-        <h2>Catalogo rapido (101 voci)</h2>
+        <h2>Aggiungi dal catalogo</h2>
         <div class="grid">
-          <label>Cerca articolo <input id="catalogSearch" placeholder="Filtra tra i 101 articoli..." oninput="renderCatalogSelect()" /></label>
-          <label>Seleziona voce
-            <select id="catalogSelect"></select>
-          </label>
+          <label>Cerca <input id="catalogSearch" placeholder="Cerca articolo..." oninput="renderCatalog()" /></label>
+          <label>Articolo <select id="catalogSelect"></select></label>
         </div>
         <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-          <button type="button" class="primary" onclick="addSelectedCatalogItem()">+ Aggiungi al DDT</button>
-          <button type="button" onclick="addCustomRow()">+ Riga libera</button>
+          <button type="button" class="accent" onclick="addCatalogItem()">+ Aggiungi voce</button>
+          <button type="button" class="dark" onclick="addCustomItem()">+ Riga libera</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>Righe DDT (<span id="rowsCount">0</span>)</h2>
+        <h2>Materiale inserito (<span id="rowsCount">0</span>)</h2>
         <div id="itemsList" class="items-list"></div>
       </div>
     </section>
 
+    <!-- TAB 3: FIRME -->
     <section id="tab-signs" class="panel">
       <div class="card">
-        <h2>Firma Conducente / Mittente</h2>
-        <div class="sig-wrap"><canvas id="sigMitt" class="sig"></canvas></div>
-        <div class="sig-bar">
-          <span class="brand-sub">Firma con dito o pennino</span>
-          <button type="button" onclick="clearSig('mitt')">Pulisci</button>
+        <h2>Firma Mittente / Conducente</h2>
+        <div class="sig-box"><canvas id="sigMitt" class="sig"></canvas></div>
+        <div class="sig-footer">
+          <span>Firma con il dito nello spazio</span>
+          <button type="button" onclick="clearSig('mitt')">Cancella</button>
         </div>
       </div>
       <div class="card">
         <h2>Firma Destinatario / Ricevente</h2>
-        <div class="sig-wrap"><canvas id="sigDest" class="sig"></canvas></div>
-        <div class="sig-bar">
-          <span class="brand-sub">Firma con dito o pennino</span>
-          <button type="button" onclick="clearSig('dest')">Pulisci</button>
+        <div class="sig-box"><canvas id="sigDest" class="sig"></canvas></div>
+        <div class="sig-footer">
+          <span>Firma con il dito nello spazio</span>
+          <button type="button" onclick="clearSig('dest')">Cancella</button>
         </div>
       </div>
     </section>
 
+    <!-- TAB 4: STAMPA A4 -->
     <section id="tab-print" class="panel">
-      <div class="a4-sheet" id="a4Preview"></div>
+      <div class="a4-wrap" id="a4Preview"></div>
     </section>
   </main>
 
-  <div class="bottom-bar">
-    <button type="button" onclick="newDdt()">Nuovo DDT</button>
-    <button type="button" onclick="exportJson()">Backup JSON</button>
-    <button type="button" class="primary" onclick="switchTab('print')">Anteprima A4</button>
+  <div class="bottombar">
+    <button type="button" onclick="newDdt()">Nuovo</button>
+    <button type="button" onclick="exportJson()">Backup</button>
+    <button type="button" class="accent" onclick="switchTab('print')">Anteprima A4</button>
   </div>
 
   <script>
-    const STORAGE_KEY = 'ddt_servizio_ponteggi_v1';
+    const KEY = 'ddt_servizio_ponteggi_v2';
 
-    const CATALOG_101 = Array.from({ length: 101 }, (_, i) => {
-      const n = i + 1;
-      const presets = [
-        ['Montante zincato 2,00 m', 'pz'],
-        ['Montante zincato 3,00 m', 'pz'],
-        ['Corrente tubolare 2,00 m', 'pz'],
-        ['Corrente tubolare 3,00 m', 'pz'],
-        ['Tavola metallica 2,00 m', 'pz'],
-        ['Tavola metallica 3,00 m', 'pz'],
-        ['Basamento a vite 0,60 m', 'pz'],
-        ['Giunto ortogonale fisso', 'pz'],
-        ['Giunto girevole', 'pz'],
-        ['Fermapiede zincato 2,00 m', 'pz']
-      ];
-      if (i < presets.length) return { code: `ART-${String(n).padStart(3,'0')}`, name: presets[i][0], um: presets[i][1] };
-      return { code: `ART-${String(n).padStart(3,'0')}`, name: `Componente ponteggio voce ${n}`, um: 'pz' };
-    });
+    const CATALOG = [
+      ['PT-01','Telaio a portale zincato H 2,00 m','pz'],
+      ['PT-02','Telaio a portale zincato H 1,00 m','pz'],
+      ['PT-03','Corrente orizzontale 1,80 m','pz'],
+      ['PT-04','Diagonale di controventatura 1,80 m','pz'],
+      ['PT-05','Tavola metallica antiscivolo 1,80 m','pz'],
+      ['PT-06','Tavola con botola e scala 1,80 m','pz'],
+      ['PT-07','Fermapiede zincato 1,80 m','pz'],
+      ['PT-08','Basamento a vite regolabile 0,60 m','pz'],
+      ['PT-09','Giunto ortogonale fisso','pz'],
+      ['PT-10','Giunto girevole','pz'],
+      ['PT-11','Tubo inocenti zincato 2,00 m','pz'],
+      ['PT-12','Tubo inocenti zincato 3,00 m','pz'],
+      ['PT-13','Ancoraggio a parete con golfare','pz'],
+      ['PT-14','Mantovana parasassi zincata','pz'],
+      ['PT-15','Spina a verme per telai','pz'],
+      ['PT-16','Cavalletti regolabili','pz']
+    ].map(([code, name, um]) => ({ code, name, um }));
 
     const FIELDS = [
       'ddtNumero','ddtData','ddtCausale','ddtPorto',
       'cliNome','cliPiva','canIndirizzo','canReferente',
-      'trVettore','trTarga','trAspetto','trPeso','ddtNote'
+      'trVettore','trTarga','trAspetto','trPeso','ddtNote',
+      'coNome','coSede','coPiva','coContatti'
     ];
 
     let state = {
-      fields: { ddtData: new Date().toISOString().slice(0,10), trAspetto: 'Bancali / Fasci / Casse' },
+      fields: {
+        ddtData: new Date().toISOString().slice(0,10),
+        trAspetto: 'Bancali / Fasci',
+        coNome: 'SERVIZIO PONTEGGI S.R.L.'
+      },
       items: [],
       sigs: { mitt: '', dest: '' }
     };
 
-    function loadState() {
+    function formatDateIT(iso) {
+      if (!iso || !iso.includes('-')) return iso || '—';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function load() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          const p = JSON.parse(raw);
           state = {
-            fields: { ...state.fields, ...(parsed.fields || {}) },
-            items: Array.isArray(parsed.items) ? parsed.items : [],
-            sigs: { mitt: '', dest: '', ...(parsed.sigs || {}) }
+            fields: { ...state.fields, ...(p.fields || {}) },
+            items: Array.isArray(p.items) ? p.items : [],
+            sigs: { mitt: '', dest: '', ...(p.sigs || {}) }
           };
         }
-      } catch (e) {}
+      } catch(e) {}
       FIELDS.forEach(id => {
         const el = document.getElementById(id);
-        if (el && state.fields[id] !== undefined) el.value = state.fields[id];
-        el?.addEventListener('input', () => { state.fields[id] = el.value; saveState(); });
-        el?.addEventListener('change', () => { state.fields[id] = el.value; saveState(); });
+        if (!el) return;
+        if (state.fields[id] !== undefined) el.value = state.fields[id];
+        el.oninput = () => { state.fields[id] = el.value; save(); };
+        el.onchange = () => { state.fields[id] = el.value; save(); };
       });
-      renderCatalogSelect();
+      renderCatalog();
       renderItems();
-      restoreSigs();
       renderA4();
     }
 
-    function saveState() {
+    function save() {
       FIELDS.forEach(id => {
         const el = document.getElementById(id);
         if (el) state.fields[id] = el.value;
       });
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const st = document.getElementById('saveStatus');
-        if (st) { st.textContent = 'Salvato in locale'; }
-      } catch (e) {}
+      const hName = document.getElementById('headerCoName');
+      if (hName) hName.textContent = state.fields.coNome || 'SERVIZIO PONTEGGI S.R.L.';
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
       renderA4();
     }
 
@@ -358,62 +520,59 @@
       if (tab === 'print') { renderA4(); }
     }
 
-    function renderCatalogSelect() {
+    function renderCatalog() {
       const q = (document.getElementById('catalogSearch')?.value || '').toLowerCase().trim();
       const sel = document.getElementById('catalogSelect');
       if (!sel) return;
-      const filtered = CATALOG_101.filter(x => x.name.toLowerCase().includes(q) || x.code.toLowerCase().includes(q));
-      sel.innerHTML = filtered.map(x => `<option value="${x.code}">${x.code} — ${x.name} (${x.um})</option>`).join('');
+      const list = CATALOG.filter(x => x.name.toLowerCase().includes(q) || x.code.toLowerCase().includes(q));
+      sel.innerHTML = list.map(x => `<option value="${x.code}">${x.code} — ${x.name}</option>`).join('');
     }
 
-    function addSelectedCatalogItem() {
+    function addCatalogItem() {
       const code = document.getElementById('catalogSelect')?.value;
-      const found = CATALOG_101.find(x => x.code === code) || CATALOG_101[0];
-      state.items.push({ code: found.code, desc: found.name, qty: 1, um: found.um });
-      saveState();
-      renderItems();
+      const it = CATALOG.find(x => x.code === code) || CATALOG[0];
+      state.items.push({ code: it.code, desc: it.name, qty: 1, um: it.um });
+      save(); renderItems();
     }
 
-    function addCustomRow() {
+    function addCustomItem() {
       state.items.push({ code: 'LIB', desc: '', qty: 1, um: 'pz' });
-      saveState();
-      renderItems();
+      save(); renderItems();
     }
 
     function renderItems() {
-      const list = document.getElementById('itemsList');
+      const el = document.getElementById('itemsList');
       const cnt = document.getElementById('rowsCount');
       if (cnt) cnt.textContent = state.items.length;
-      if (!list) return;
+      if (!el) return;
       if (!state.items.length) {
-        list.innerHTML = '<div class="brand-sub">Nessun articolo inserito. Usa il catalogo sopra o aggiungi una riga libera.</div>';
+        el.innerHTML = '<div style="font-size:12px;color:#64748b;">Nessun articolo inserito.</div>';
         return;
       }
-      list.innerHTML = state.items.map((it, idx) => `
+      el.innerHTML = state.items.map((it, i) => `
         <div class="item-row">
-          <input value="${escapeAttr(it.desc)}" placeholder="Descrizione articolo" oninput="state.items[${idx}].desc=this.value;saveState();" />
-          <input type="number" step="0.01" value="${it.qty}" oninput="state.items[${idx}].qty=this.value;saveState();" />
-          <input value="${escapeAttr(it.um)}" oninput="state.items[${idx}].um=this.value;saveState();" />
-          <button type="button" class="danger" onclick="state.items.splice(${idx},1);saveState();renderItems();">✕</button>
+          <input value="${escAttr(it.desc)}" placeholder="Descrizione" oninput="state.items[${i}].desc=this.value;save();" />
+          <input type="number" step="0.01" value="${it.qty}" oninput="state.items[${i}].qty=this.value;save();" />
+          <input value="${escAttr(it.um)}" oninput="state.items[${i}].um=this.value;save();" />
+          <button type="button" class="danger" onclick="state.items.splice(${i},1);save();renderItems();">✕</button>
         </div>
       `).join('');
     }
 
-    function setupSig(canvasId, key) {
-      const canvas = document.getElementById(canvasId);
-      const ctx = canvas.getContext('2d');
-      let drawing = false, last = null;
-
-      function pos(e) {
-        const r = canvas.getBoundingClientRect();
+    function setupSig(id, key) {
+      const c = document.getElementById(id);
+      const ctx = c.getContext('2d');
+      let draw = false, last = null;
+      const pos = e => {
+        const r = c.getBoundingClientRect();
         const t = e.touches ? e.touches[0] : e;
         return { x: t.clientX - r.left, y: t.clientY - r.top };
-      }
-      function start(e) { drawing = true; last = pos(e); e.preventDefault(); }
-      function move(e) {
-        if (!drawing) return;
+      };
+      const start = e => { draw = true; last = pos(e); e.preventDefault(); };
+      const move = e => {
+        if (!draw) return;
         const p = pos(e);
-        ctx.strokeStyle = '#111';
+        ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 2.4;
         ctx.lineCap = 'round';
         ctx.beginPath();
@@ -422,95 +581,121 @@
         ctx.stroke();
         last = p;
         e.preventDefault();
-      }
-      function end() {
-        if (!drawing) return;
-        drawing = false;
-        state.sigs[key] = canvas.toDataURL('image/png');
-        saveState();
-      }
-      canvas.addEventListener('pointerdown', start);
-      canvas.addEventListener('pointermove', move);
+      };
+      const end = () => {
+        if (!draw) return;
+        draw = false;
+        state.sigs[key] = c.toDataURL('image/png');
+        save();
+      };
+      c.addEventListener('pointerdown', start);
+      c.addEventListener('pointermove', move);
       window.addEventListener('pointerup', end);
-      canvas.addEventListener('touchstart', start, { passive: false });
-      canvas.addEventListener('touchmove', move, { passive: false });
-      canvas.addEventListener('touchend', end);
+      c.addEventListener('touchstart', start, { passive: false });
+      c.addEventListener('touchmove', move, { passive: false });
+      c.addEventListener('touchend', end);
     }
 
     function resizeCanvases() {
       ['sigMitt','sigDest'].forEach(id => {
         const c = document.getElementById(id);
-        const rect = c.getBoundingClientRect();
-        if (!rect.width) return;
-        const ratio = window.devicePixelRatio || 1;
-        c.width = rect.width * ratio;
-        c.height = rect.height * ratio;
-        c.getContext('2d').setTransform(ratio, 0, 0, ratio, 0, 0);
+        const r = c.getBoundingClientRect();
+        if (!r.width) return;
+        const dpr = window.devicePixelRatio || 1;
+        c.width = r.width * dpr;
+        c.height = r.height * dpr;
+        c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
       });
     }
 
     function restoreSigs() {
       [['sigMitt','mitt'],['sigDest','dest']].forEach(([id, key]) => {
-        const data = state.sigs[key];
         const c = document.getElementById(id);
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, c.width, c.height);
-        if (data) {
+        if (state.sigs[key]) {
           const img = new Image();
           img.onload = () => ctx.drawImage(img, 0, 0, c.clientWidth, c.clientHeight);
-          img.src = data;
+          img.src = state.sigs[key];
         }
       });
     }
 
     function clearSig(key) {
       state.sigs[key] = '';
-      saveState();
+      save();
       restoreSigs();
     }
 
     function renderA4() {
       const f = state.fields;
-      const rowsHtml = state.items.length
-        ? state.items.map((it, i) => `<tr><td>${i+1}</td><td>${escapeHtml(it.code)}</td><td>${escapeHtml(it.desc)}</td><td>${escapeHtml(it.qty)}</td><td>${escapeHtml(it.um)}</td></tr>`).join('')
-        : '<tr><td colspan="5">Nessun articolo inserito</td></tr>';
+      const rows = state.items.length
+        ? state.items.map((it, i) => `
+          <tr>
+            <td class="num">${i+1}</td>
+            <td>${esc(it.code)}</td>
+            <td>${esc(it.desc)}</td>
+            <td class="num">${esc(it.qty)}</td>
+            <td>${esc(it.um)}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" style="color:#64748b;text-align:center;">Nessun articolo inserito</td></tr>';
 
       document.getElementById('a4Preview').innerHTML = `
-        <div class="a4-head">
-          <div class="a4-logo-box">
-            <svg width="56" height="100" viewBox="0 0 64 112" aria-label="Logo A4">
-              <g fill="none" stroke="#FF3B00" stroke-width="8.2" stroke-linecap="square" stroke-linejoin="miter">
-                <path d="M16 96V16h32v28H24v22h24v30" />
+        <div class="a4-top">
+          <div class="a4-brand">
+            <svg width="46" height="46" viewBox="0 0 48 48">
+              <rect x="2" y="2" width="44" height="44" rx="10" fill="#ea580c" />
+              <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+                <line x1="14" y1="10" x2="14" y2="38" />
+                <line x1="34" y1="10" x2="34" y2="38" />
+                <line x1="14" y1="18" x2="34" y2="18" />
+                <line x1="14" y1="30" x2="34" y2="30" />
+                <line x1="14" y1="30" x2="34" y2="18" stroke-width="2.4" />
               </g>
             </svg>
-            <div class="a4-company-meta">
-              <div class="a4-company-name">SERVIZIO PONTEGGI S.R.L.</div>
-              <div>Documento di Trasporto (D.P.R. 472/96)</div>
+            <div>
+              <div class="a4-co-name">${esc(f.coNome || 'SERVIZIO PONTEGGI S.R.L.')}</div>
+              <div class="a4-co-sub">Documento di Trasporto (D.P.R. 472/96)</div>
+              ${f.coSede ? `<div class="a4-co-sub">${esc(f.coSede)}</div>` : ''}
+              ${f.coPiva || f.coContatti ? `<div class="a4-co-sub">${esc([f.coPiva, f.coContatti].filter(Boolean).join(' • '))}</div>` : ''}
             </div>
           </div>
-          <div style="text-align:right;">
-            <div><strong>DDT N.:</strong> ${escapeHtml(f.ddtNumero || '—')}</div>
-            <div><strong>Data:</strong> ${escapeHtml(f.ddtData || '—')}</div>
-            <div><strong>Causale:</strong> ${escapeHtml(f.ddtCausale || '—')}</div>
-            <div><strong>Porto:</strong> ${escapeHtml(f.ddtPorto || '—')}</div>
+          <div class="a4-doc-box">
+            <div class="a4-doc-row"><strong>DDT N.:</strong><span>${esc(f.ddtNumero || '—')}</span></div>
+            <div class="a4-doc-row"><strong>Data:</strong><span>${formatDateIT(f.ddtData)}</span></div>
+            <div class="a4-doc-row"><strong>Causale:</strong><span>${esc(f.ddtCausale || '—')}</span></div>
+            <div class="a4-doc-row"><strong>Porto:</strong><span>${esc(f.ddtPorto || '—')}</span></div>
           </div>
         </div>
-        <div class="grid">
-          <div><strong>Cliente:</strong> ${escapeHtml(f.cliNome || '—')}<br/><strong>P.IVA/C.F.:</strong> ${escapeHtml(f.cliPiva || '—')}</div>
-          <div><strong>Cantiere:</strong> ${escapeHtml(f.canIndirizzo || '—')}<br/><strong>Referente:</strong> ${escapeHtml(f.canReferente || '—')}</div>
+
+        <div class="a4-info-grid">
+          <div class="a4-panel">
+            <div class="a4-panel-title">Cliente</div>
+            <div><strong>${esc(f.cliNome || '—')}</strong></div>
+            <div>P.IVA / C.F.: ${esc(f.cliPiva || '—')}</div>
+          </div>
+          <div class="a4-panel">
+            <div class="a4-panel-title">Destinazione Cantiere</div>
+            <div>${esc(f.canIndirizzo || '—')}</div>
+            <div>Ref.: ${esc(f.canReferente || '—')}</div>
+          </div>
         </div>
-        <div class="grid" style="margin-top:8px;">
-          <div><strong>Trasporto:</strong> ${escapeHtml(f.trVettore || '—')} (${escapeHtml(f.trTarga || '—')})</div>
-          <div><strong>Aspetto / Peso:</strong> ${escapeHtml(f.trAspetto || '—')} — ${escapeHtml(f.trPeso || '0')} kg</div>
+
+        <div class="a4-panel" style="margin-bottom:10px;">
+          <div class="a4-panel-title">Trasporto</div>
+          <div><strong>Vettore/Autista:</strong> ${esc(f.trVettore || '—')} &nbsp;•&nbsp; <strong>Targa:</strong> ${esc(f.trTarga || '—')} &nbsp;•&nbsp; <strong>Aspetto:</strong> ${esc(f.trAspetto || '—')} &nbsp;•&nbsp; <strong>Peso:</strong> ${esc(f.trPeso || '0')} kg</div>
         </div>
+
         <table class="a4-table">
-          <thead><tr><th>#</th><th>Cod.</th><th>Descrizione</th><th>Q.tà</th><th>U.M.</th></tr></thead>
-          <tbody>${rowsHtml}</tbody>
+          <thead><tr><th class="num">#</th><th>Cod.</th><th>Descrizione</th><th class="num">Q.tà</th><th>U.M.</th></tr></thead>
+          <tbody>${rows}</tbody>
         </table>
-        ${f.ddtNote ? `<div style="margin-top:10px;"><strong>Note:</strong> ${escapeHtml(f.ddtNote)}</div>` : ''}
+
+        ${f.ddtNote ? `<div class="a4-panel" style="margin-top:10px;"><div class="a4-panel-title">Note</div><div>${esc(f.ddtNote)}</div></div>` : ''}
+
         <div class="a4-sigs">
-          <div class="a4-sig-box"><strong>Firma Mittente / Conducente</strong>${state.sigs.mitt ? `<img src="${state.sigs.mitt}" alt="Firma mittente" />` : ''}</div>
-          <div class="a4-sig-box"><strong>Firma Destinatario / Ricevente</strong>${state.sigs.dest ? `<img src="${state.sigs.dest}" alt="Firma destinatario" />` : ''}</div>
+          <div class="a4-sig-card"><strong>Firma Mittente / Conducente</strong>${state.sigs.mitt ? `<img src="${state.sigs.mitt}" alt="Firma mittente" />` : ''}</div>
+          <div class="a4-sig-card"><strong>Firma Destinatario / Ricevente</strong>${state.sigs.dest ? `<img src="${state.sigs.dest}" alt="Firma destinatario" />` : ''}</div>
         </div>
       `;
     }
@@ -526,18 +711,18 @@
     }
 
     function newDdt() {
-      if (!confirm('Vuoi svuotare il DDT corrente per crearne uno nuovo?')) return;
-      state = { fields: { ddtData: new Date().toISOString().slice(0,10), trAspetto: 'Bancali / Fasci / Casse' }, items: [], sigs: { mitt: '', dest: '' } };
-      localStorage.removeItem(STORAGE_KEY);
-      loadState();
+      if (!confirm('Vuoi azzerare i dati del DDT corrente? I dati fissi dell’azienda restano salvati.')) return;
+      const keep = { coNome: state.fields.coNome, coSede: state.fields.coSede, coPiva: state.fields.coPiva, coContatti: state.fields.coContatti };
+      state = { fields: { ...keep, ddtData: new Date().toISOString().slice(0,10), trAspetto: 'Bancali / Fasci' }, items: [], sigs: { mitt: '', dest: '' } };
+      save(); load();
     }
 
-    function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-    function escapeAttr(s) { return escapeHtml(s); }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function escAttr(s) { return esc(s); }
 
     setupSig('sigMitt', 'mitt');
     setupSig('sigDest', 'dest');
-    loadState();
+    load();
   </script>
 </body>
 </html>
