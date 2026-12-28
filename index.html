@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DDT Ponteggi" />
+  <title>DDT — SERVIZIO PONTEGGI S.R.L.</title>
+  <style>
+    :root {
+      --brand: #FF3B00;
+      --brand-dark: #cc2f00;
+      --ink: #14171a;
+      --muted: #5c6570;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --line: #d6dbe0;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 92px;
+    }
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #fff;
+      border-bottom: 2px solid var(--brand);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-title { font-weight: 800; font-size: 13px; letter-spacing: 0.4px; color: var(--ink); }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    button, .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    button.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 14px 0;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    nav.tabs button { padding: 10px 6px; font-size: 12px; }
+    nav.tabs button.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    main { max-width: 980px; margin: 10px auto 0; padding: 0 14px; }
+    section.panel { display: none; }
+    section.panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .items-list { display: flex; flex-direction: column; gap: 8px; }
+    .item-row {
+      display: grid;
+      grid-template-columns: 1fr 78px 66px 38px;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: #fafafa;
+    }
+    .item-row input { padding: 7px 8px; font-size: 13px; }
+    .sig-wrap { border: 1.5px dashed var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
+    canvas.sig { width: 100%; height: 150px; display: block; touch-action: none; }
+    .sig-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .status-pill { font-size: 12px; color: var(--ok); font-weight: 700; }
+
+    /* Anteprima & Stampa A4 */
+    .a4-sheet {
+      background: #fff;
+      color: #111;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      font-size: 12px;
+    }
+    .a4-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2.5px solid var(--brand);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .a4-logo-box { display: flex; align-items: flex-start; gap: 10px; }
+    .a4-company-meta { transform: translateY(15px); line-height: 1.3; }
+    .a4-company-name { font-size: 15px; font-weight: 900; letter-spacing: 0.4px; }
+    .a4-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .a4-table th, .a4-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    .a4-table th { background: #f8fafc; font-size: 11px; }
+    .a4-sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+    .a4-sig-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; min-height: 105px; }
+    .a4-sig-box img { max-height: 70px; max-width: 100%; display: block; margin-top: 6px; }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      z-index: 40;
+    }
+    .bottom-bar button { flex: 1; max-width: 240px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header.app-header, nav.tabs, .bottom-bar, .no-print { display: none !important; }
+      main { max-width: none; margin: 0; padding: 0; }
+      section.panel { display: none !important; }
+      section#tab-print { display: block !important; }
+      .a4-sheet { border: none; padding: 0; }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-lockup">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-label="Logo Servizio Ponteggi">
+        <g fill="none" stroke="#FF3B00" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="miter">
+          <path d="M16 54V12h32v14H24v12h24v16" />
+        </g>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">SERVIZIO PONTEGGI S.R.L.</span>
+        <span class="brand-sub">Documento di Trasporto (DDT)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="primary" onclick="switchTab('print'); setTimeout(()=>window.print(),150);">Stampa A4</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sezioni DDT">
+    <button type="button" class="active" data-tab="doc" onclick="switchTab('doc')">1. Dati DDT</button>
+    <button type="button" data-tab="items" onclick="switchTab('items')">2. Articoli</button>
+    <button type="button" data-tab="signs" onclick="switchTab('signs')">3. Firme</button>
+    <button type="button" data-tab="print" onclick="switchTab('print')">4. Anteprima A4</button>
+  </nav>
+
+  <main>
+    <section id="tab-doc" class="panel active">
+      <div class="card">
+        <h2>Testata DDT <span class="status-pill" id="saveStatus">Salvato in locale</span></h2>
+        <div class="grid">
+          <label>Numero DDT <input id="ddtNumero" placeholder="es. 2026/001" /></label>
+          <label>Data <input id="ddtData" type="date" /></label>
+          <label>Causale trasporto
+            <select id="ddtCausale">
+              <option>Noleggio ponteggi</option>
+              <option>Vendita materiali</option>
+              <option>Reso da cantiere</option>
+              <option>Conto lavorazione</option>
+              <option>Spostamento interno</option>
+            </select>
+          </label>
+          <label>Porto <input id="ddtPorto" placeholder="Franco / Assegnato" /></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cliente e Destinazione Cantiere</h2>
+        <div class="grid">
+          <label>Ragione sociale cliente <input id="cliNome" placeholder="Impresa / Committente" /></label>
+          <label>P.IVA / C.F. <input id="cliPiva" placeholder="IT00000000000" /></label>
+          <label>Indirizzo cantiere <input id="canIndirizzo" placeholder="Via / Piazza, Civico, CAP, Città" /></label>
+          <label>Referente / Telefono <input id="canReferente" placeholder="Nome / Cellulare" /></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Trasporto e Colli</h2>
+        <div class="grid">
+          <label>Vettore / Autista <input id="trVettore" placeholder="Nome autista o ditta" /></label>
+          <label>Targa mezzo <input id="trTarga" placeholder="es. GA000AA" /></label>
+          <label>Aspetto esteriore beni <input id="trAspetto" value="Bancali / Fasci / Casse" /></label>
+          <label>Peso totale (kg) <input id="trPeso" type="number" step="0.1" placeholder="0" /></label>
+        </div>
+        <label style="margin-top:10px;">Note aggiuntive <textarea id="ddtNote" placeholder="Accessi cantiere, orari, avvertenze..."></textarea></label>
+      </div>
+    </section>
+
+    <section id="tab-items" class="panel">
+      <div class="card">
+        <h2>Catalogo rapido (101 voci)</h2>
+        <div class="grid">
+          <label>Cerca articolo <input id="catalogSearch" placeholder="Filtra tra i 101 articoli..." oninput="renderCatalogSelect()" /></label>
+          <label>Seleziona voce
+            <select id="catalogSelect"></select>
+          </label>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button type="button" class="primary" onclick="addSelectedCatalogItem()">+ Aggiungi al DDT</button>
+          <button type="button" onclick="addCustomRow()">+ Riga libera</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Righe DDT (<span id="rowsCount">0</span>)</h2>
+        <div id="itemsList" class="items-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-signs" class="panel">
+      <div class="card">
+        <h2>Firma Conducente / Mittente</h2>
+        <div class="sig-wrap"><canvas id="sigMitt" class="sig"></canvas></div>
+        <div class="sig-bar">
+          <span class="brand-sub">Firma con dito o pennino</span>
+          <button type="button" onclick="clearSig('mitt')">Pulisci</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Firma Destinatario / Ricevente</h2>
+        <div class="sig-wrap"><canvas id="sigDest" class="sig"></canvas></div>
+        <div class="sig-bar">
+          <span class="brand-sub">Firma con dito o pennino</span>
+          <button type="button" onclick="clearSig('dest')">Pulisci</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-print" class="panel">
+      <div class="a4-sheet" id="a4Preview"></div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <button type="button" onclick="newDdt()">Nuovo DDT</button>
+    <button type="button" onclick="exportJson()">Backup JSON</button>
+    <button type="button" class="primary" onclick="switchTab('print')">Anteprima A4</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ddt_servizio_ponteggi_v1';
+
+    const CATALOG_101 = Array.from({ length: 101 }, (_, i) => {
+      const n = i + 1;
+      const presets = [
+        ['Montante zincato 2,00 m', 'pz'],
+        ['Montante zincato 3,00 m', 'pz'],
+        ['Corrente tubolare 2,00 m', 'pz'],
+        ['Corrente tubolare 3,00 m', 'pz'],
+        ['Tavola metallica 2,00 m', 'pz'],
+        ['Tavola metallica 3,00 m', 'pz'],
+        ['Basamento a vite 0,60 m', 'pz'],
+        ['Giunto ortogonale fisso', 'pz'],
+        ['Giunto girevole', 'pz'],
+        ['Fermapiede zincato 2,00 m', 'pz']
+      ];
+      if (i < presets.length) return { code: `ART-${String(n).padStart(3,'0')}`, name: presets[i][0], um: presets[i][1] };
+      return { code: `ART-${String(n).padStart(3,'0')}`, name: `Componente ponteggio voce ${n}`, um: 'pz' };
+    });
+
+    const FIELDS = [
+      'ddtNumero','ddtData','ddtCausale','ddtPorto',
+      'cliNome','cliPiva','canIndirizzo','canReferente',
+      'trVettore','trTarga','trAspetto','trPeso','ddtNote'
+    ];
+
+    let state = {
+      fields: { ddtData: new Date().toISOString().slice(0,10), trAspetto: 'Bancali / Fasci / Casse' },
+      items: [],
+      sigs: { mitt: '', dest: '' }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            fields: { ...state.fields, ...(parsed.fields || {}) },
+            items: Array.isArray(parsed.items) ? parsed.items : [],
+            sigs: { mitt: '', dest: '', ...(parsed.sigs || {}) }
+          };
+        }
+      } catch (e) {}
+      FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && state.fields[id] !== undefined) el.value = state.fields[id];
+        el?.addEventListener('input', () => { state.fields[id] = el.value; saveState(); });
+        el?.addEventListener('change', () => { state.fields[id] = el.value; saveState(); });
+      });
+      renderCatalogSelect();
+      renderItems();
+      restoreSigs();
+      renderA4();
+    }
+
+    function saveState() {
+      FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) state.fields[id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const st = document.getElementById('saveStatus');
+        if (st) { st.textContent = 'Salvato in locale'; }
+      } catch (e) {}
+      renderA4();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tab)?.classList.add('active');
+      if (tab === 'signs') { resizeCanvases(); restoreSigs(); }
+      if (tab === 'print') { renderA4(); }
+    }
+
+    function renderCatalogSelect() {
+      const q = (document.getElementById('catalogSearch')?.value || '').toLowerCase().trim();
+      const sel = document.getElementById('catalogSelect');
+      if (!sel) return;
+      const filtered = CATALOG_101.filter(x => x.name.toLowerCase().includes(q) || x.code.toLowerCase().includes(q));
+      sel.innerHTML = filtered.map(x => `<option value="${x.code}">${x.code} — ${x.name} (${x.um})</option>`).join('');
+    }
+
+    function addSelectedCatalogItem() {
+      const code = document.getElementById('catalogSelect')?.value;
+      const found = CATALOG_101.find(x => x.code === code) || CATALOG_101[0];
+      state.items.push({ code: found.code, desc: found.name, qty: 1, um: found.um });
+      saveState();
+      renderItems();
+    }
+
+    function addCustomRow() {
+      state.items.push({ code: 'LIB', desc: '', qty: 1, um: 'pz' });
+      saveState();
+      renderItems();
+    }
+
+    function renderItems() {
+      const list = document.getElementById('itemsList');
+      const cnt = document.getElementById('rowsCount');
+      if (cnt) cnt.textContent = state.items.length;
+      if (!list) return;
+      if (!state.items.length) {
+        list.innerHTML = '<div class="brand-sub">Nessun articolo inserito. Usa il catalogo sopra o aggiungi una riga libera.</div>';
+        return;
+      }
+      list.innerHTML = state.items.map((it, idx) => `
+        <div class="item-row">
+          <input value="${escapeAttr(it.desc)}" placeholder="Descrizione articolo" oninput="state.items[${idx}].desc=this.value;saveState();" />
+          <input type="number" step="0.01" value="${it.qty}" oninput="state.items[${idx}].qty=this.value;saveState();" />
+          <input value="${escapeAttr(it.um)}" oninput="state.items[${idx}].um=this.value;saveState();" />
+          <button type="button" class="danger" onclick="state.items.splice(${idx},1);saveState();renderItems();">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function setupSig(canvasId, key) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      let drawing = false, last = null;
+
+      function pos(e) {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      }
+      function start(e) { drawing = true; last = pos(e); e.preventDefault(); }
+      function move(e) {
+        if (!drawing) return;
+        const p = pos(e);
+        ctx.strokeStyle = '#111';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(last.x, last.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        last = p;
+        e.preventDefault();
+      }
+      function end() {
+        if (!drawing) return;
+        drawing = false;
+        state.sigs[key] = canvas.toDataURL('image/png');
+        saveState();
+      }
+      canvas.addEventListener('pointerdown', start);
+      canvas.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function resizeCanvases() {
+      ['sigMitt','sigDest'].forEach(id => {
+        const c = document.getElementById(id);
+        const rect = c.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = window.devicePixelRatio || 1;
+        c.width = rect.width * ratio;
+        c.height = rect.height * ratio;
+        c.getContext('2d').setTransform(ratio, 0, 0, ratio, 0, 0);
+      });
+    }
+
+    function restoreSigs() {
+      [['sigMitt','mitt'],['sigDest','dest']].forEach(([id, key]) => {
+        const data = state.sigs[key];
+        const c = document.getElementById(id);
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        if (data) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, c.clientWidth, c.clientHeight);
+          img.src = data;
+        }
+      });
+    }
+
+    function clearSig(key) {
+      state.sigs[key] = '';
+      saveState();
+      restoreSigs();
+    }
+
+    function renderA4() {
+      const f = state.fields;
+      const rowsHtml = state.items.length
+        ? state.items.map((it, i) => `<tr><td>${i+1}</td><td>${escapeHtml(it.code)}</td><td>${escapeHtml(it.desc)}</td><td>${escapeHtml(it.qty)}</td><td>${escapeHtml(it.um)}</td></tr>`).join('')
+        : '<tr><td colspan="5">Nessun articolo inserito</td></tr>';
+
+      document.getElementById('a4Preview').innerHTML = `
+        <div class="a4-head">
+          <div class="a4-logo-box">
+            <svg width="56" height="100" viewBox="0 0 64 112" aria-label="Logo A4">
+              <g fill="none" stroke="#FF3B00" stroke-width="8.2" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M16 96V16h32v28H24v22h24v30" />
+              </g>
+            </svg>
+            <div class="a4-company-meta">
+              <div class="a4-company-name">SERVIZIO PONTEGGI S.R.L.</div>
+              <div>Documento di Trasporto (D.P.R. 472/96)</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div><strong>DDT N.:</strong> ${escapeHtml(f.ddtNumero || '—')}</div>
+            <div><strong>Data:</strong> ${escapeHtml(f.ddtData || '—')}</div>
+            <div><strong>Causale:</strong> ${escapeHtml(f.ddtCausale || '—')}</div>
+            <div><strong>Porto:</strong> ${escapeHtml(f.ddtPorto || '—')}</div>
+          </div>
+        </div>
+        <div class="grid">
+          <div><strong>Cliente:</strong> ${escapeHtml(f.cliNome || '—')}<br/><strong>P.IVA/C.F.:</strong> ${escapeHtml(f.cliPiva || '—')}</div>
+          <div><strong>Cantiere:</strong> ${escapeHtml(f.canIndirizzo || '—')}<br/><strong>Referente:</strong> ${escapeHtml(f.canReferente || '—')}</div>
+        </div>
+        <div class="grid" style="margin-top:8px;">
+          <div><strong>Trasporto:</strong> ${escapeHtml(f.trVettore || '—')} (${escapeHtml(f.trTarga || '—')})</div>
+          <div><strong>Aspetto / Peso:</strong> ${escapeHtml(f.trAspetto || '—')} — ${escapeHtml(f.trPeso || '0')} kg</div>
+        </div>
+        <table class="a4-table">
+          <thead><tr><th>#</th><th>Cod.</th><th>Descrizione</th><th>Q.tà</th><th>U.M.</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        ${f.ddtNote ? `<div style="margin-top:10px;"><strong>Note:</strong> ${escapeHtml(f.ddtNote)}</div>` : ''}
+        <div class="a4-sigs">
+          <div class="a4-sig-box"><strong>Firma Mittente / Conducente</strong>${state.sigs.mitt ? `<img src="${state.sigs.mitt}" alt="Firma mittente" />` : ''}</div>
+          <div class="a4-sig-box"><strong>Firma Destinatario / Ricevente</strong>${state.sigs.dest ? `<img src="${state.sigs.dest}" alt="Firma destinatario" />` : ''}</div>
+        </div>
+      `;
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ddt_${state.fields.ddtNumero || 'bozza'}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function newDdt() {
+      if (!confirm('Vuoi svuotare il DDT corrente per crearne uno nuovo?')) return;
+      state = { fields: { ddtData: new Date().toISOString().slice(0,10), trAspetto: 'Bancali / Fasci / Casse' }, items: [], sigs: { mitt: '', dest: '' } };
+      localStorage.removeItem(STORAGE_KEY);
+      loadState();
+    }
+
+    function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function escapeAttr(s) { return escapeHtml(s); }
+
+    setupSig('sigMitt', 'mitt');
+    setupSig('sigDest', 'dest');
+    loadState();
+  </script>
+</body>
+</html>
