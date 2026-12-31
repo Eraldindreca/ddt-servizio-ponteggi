@@ -315,29 +315,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 4px;
+      gap: 8px;
+      padding: 8px 2px;
       border-bottom: 1px solid #f1f5f9;
     }
-    .item-name {
-      font-size: 13px;
+    .item-name-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px !important;
+      font-size: 13px !important;
       font-weight: 700;
       color: var(--navy);
-      flex: 1;
-      line-height: 1.25;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 8px !important;
+      background: #f8fafc;
+    }
+    .item-name-input:focus {
+      background: #fff;
+      border-color: var(--accent) !important;
     }
     .qty-stepper {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .step-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 34px;
+      height: 36px;
+      border-radius: 9px;
       border: none;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -347,11 +355,27 @@
     .step-minus { background: #e2e8f0; color: var(--navy); }
     .step-plus { background: var(--navy); color: #fff; }
     .qty-input {
-      width: 58px !important;
-      padding: 8px 4px !important;
+      width: 50px !important;
+      padding: 7px 3px !important;
       text-align: center;
       font-weight: 800;
-      font-size: 15px !important;
+      font-size: 14px !important;
+      border-radius: 9px !important;
+    }
+    .btn-del-item {
+      width: 32px;
+      height: 36px;
+      border-radius: 9px;
+      border: none;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     /* FIRME TOUCH */
@@ -711,7 +735,7 @@
     <!-- TAB 2: RULLINO BENI -->
     <section id="tab-beni" class="tab-panel">
       <div class="rullino-banner">
-        <div class="rullino-banner-title">Rullino Beni (<span id="totalItemsCount">105</span> predefiniti)</div>
+        <div class="rullino-banner-title">Rullino Beni (<span id="totalItemsCount">105</span> voci)</div>
         <div class="rullino-banner-actions">
           <span class="pill-orange" id="bannerStats">0 righe • 0 pz</span>
           <button class="pill-dark" type="button" onclick="clearAllQty()">Azzera quantità</button>
@@ -888,23 +912,23 @@
   </div>
 
   <script>
-    // Logo SVG originale (P arancione + SERVIZIO srl / PONTEGGI)
+    // Logo SVG originale con viewBox allargato (nessuna parte tagliata)
     const SVG_LOGO_HORIZONTAL = `
-      <svg viewBox="0 0 270 76" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 68 L14 8 L46 28 L14 48" fill="none" stroke="#f94d1c" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="64" y="42" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="900" letter-spacing="0.5">SERVIZIO</text>
-        <text x="206" y="42" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="800">srl</text>
-        <text x="64" y="66" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" letter-spacing="0.8">PONTEGGI</text>
+      <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 80 L16 14 L52 34 L16 54" fill="none" stroke="#f94d1c" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="68" y="48" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5">SERVIZIO</text>
+        <text x="220" y="48" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800">srl</text>
+        <text x="68" y="75" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="900" letter-spacing="0.8">PONTEGGI</text>
       </svg>`;
 
     const SVG_LOGO_VERTICAL = `
-      <svg viewBox="0 0 190 120" xmlns="http://www.w3.org/2000/svg">
-        <path d="M78 66 L78 8 L112 28 L78 48" fill="none" stroke="#f94d1c" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="95" y="92" text-anchor="middle" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900">SERVIZIO<tspan font-size="10" dx="2">srl</tspan></text>
-        <text x="95" y="114" text-anchor="middle" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="900" letter-spacing="0.6">PONTEGGI</text>
+      <svg viewBox="0 0 210 130" xmlns="http://www.w3.org/2000/svg">
+        <path d="M84 68 L84 12 L122 32 L84 52" fill="none" stroke="#f94d1c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="105" y="96" text-anchor="middle" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900">SERVIZIO<tspan font-size="11" dx="3">srl</tspan></text>
+        <text x="105" y="120" text-anchor="middle" fill="#f94d1c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="900" letter-spacing="0.6">PONTEGGI</text>
       </svg>`;
 
-    // Elenco completo (3 colonne dal tuo DDT originale)
+    // Elenco completo (3 colonne dal DDT originale)
     const DEFAULT_ITEMS = [
       // Colonna 1
       "TELAI CARPED A31 ZINC",
@@ -1120,11 +1144,12 @@
         const row = document.createElement("div");
         row.className = "item-row";
         row.innerHTML = `
-          <div class="item-name">${item.name}</div>
+          <input class="item-name-input" type="text" value="${item.name.replace(/"/g, '&quot;')}" oninput="setName(${idx}, this.value)" />
           <div class="qty-stepper">
             <button class="step-btn step-minus" type="button" onclick="chgQty(${idx}, -1)">−</button>
             <input class="qty-input" type="number" min="0" value="${item.qty}" oninput="setQty(${idx}, this.value)" />
             <button class="step-btn step-plus" type="button" onclick="chgQty(${idx}, 1)">+</button>
+            <button class="btn-del-item" type="button" onclick="deleteItem(${idx})" title="Elimina riga">×</button>
           </div>
         `;
         list.appendChild(row);
@@ -1132,6 +1157,15 @@
       updateStats();
     }
 
+    function setName(idx, val) {
+      state.items[idx].name = val;
+      saveDraft();
+    }
+    function deleteItem(idx) {
+      state.items.splice(idx, 1);
+      saveDraft();
+      renderRullino();
+    }
     function chgQty(idx, delta) {
       const next = Math.max(0, (Number(state.items[idx].qty) || 0) + delta);
       state.items[idx].qty = next;
