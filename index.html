@@ -1,1418 +1,1348 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="DDT Ponteggi" />
-  <title>DDT – SERVIZIO PONTEGGI S.R.L.</title>
-  <style>
-    :root {
-      --navy: #0f172a;
-      --accent: #f94d1c;
-      --accent-dark: #dc3f12;
-      --accent-soft: #fff3ef;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --muted: #64748b;
-      --text: #0f172a;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-    }
-
-    /* HEADER APP */
-    .app-header {
-      background: #fff;
-      padding: 10px 14px 8px;
-      border-bottom: 1px solid #e2e8f0;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .header-brand svg {
-      height: 46px;
-      width: auto;
-      display: block;
-    }
-    .header-brand img {
-      max-height: 54px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-    .btn-primary:active { background: var(--accent-dark); }
-    .btn-dark {
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-outline {
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* TABS */
-    .tabs-bar {
-      display: flex;
-      overflow-x: auto;
-      background: #fff;
-      border-bottom: 2px solid var(--accent);
-      position: sticky;
-      top: 66px;
-      z-index: 25;
-      scrollbar-width: none;
-    }
-    .tabs-bar::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      flex: 0 0 auto;
-      padding: 12px 14px;
-      border: none;
-      background: transparent;
-      font-size: 14px;
-      font-weight: 600;
-      color: #475569;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-    .badge {
-      background: var(--accent);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      min-width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 6px;
-    }
-
-    /* CONTAINER & CARDS */
-    .container {
-      max-width: 960px;
-      margin: 14px auto;
-      padding: 0 12px;
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      margin: 0 0 4px 0;
-    }
-    .card-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0 0 14px 0;
-    }
-    .field { margin-bottom: 12px; }
-    .field:last-child { margin-bottom: 0; }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 5px;
-    }
-    input[type="text"],
-    input[type="date"],
-    input[type="time"],
-    input[type="number"],
-    textarea,
-    select {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 15px;
-      font-family: inherit;
-      color: var(--navy);
-      background: #fff;
-    }
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    @media (max-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    /* LOGO BOX IMPOSTAZIONI */
-    .logo-preview-box {
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      background: #fff;
-      margin-bottom: 12px;
-    }
-    .logo-preview-box svg {
-      height: 88px;
-      width: auto;
-      margin: 0 auto;
-      display: block;
-    }
-    .logo-preview-box img {
-      max-height: 110px;
-      width: auto;
-      margin: 0 auto;
-      display: block;
-      object-fit: contain;
-    }
-
-    /* RULLINO BENI */
-    .rullino-banner {
-      background: var(--navy);
-      color: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .rullino-banner-title {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin: 0 0 10px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .rullino-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pill-orange {
-      background: var(--accent);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .pill-dark {
-      background: #334155;
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .filter-btn {
-      padding: 10px;
-      border-radius: 12px;
-      border: none;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .filter-btn.active {
-      background: var(--navy);
-      color: #fff;
-    }
-    .add-extra-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .add-extra-row input { flex: 1; padding: 10px 12px; }
-    .item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 2px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .item-name-input {
-      flex: 1;
-      min-width: 0;
-      padding: 8px 10px !important;
-      font-size: 13px !important;
-      font-weight: 700;
-      color: var(--navy);
-      border: 1px solid #e2e8f0 !important;
-      border-radius: 8px !important;
-      background: #f8fafc;
-    }
-    .item-name-input:focus {
-      background: #fff;
-      border-color: var(--accent) !important;
-    }
-    .qty-stepper {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .step-btn {
-      width: 34px;
-      height: 36px;
-      border-radius: 9px;
-      border: none;
-      font-size: 17px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .step-minus { background: #e2e8f0; color: var(--navy); }
-    .step-plus { background: var(--navy); color: #fff; }
-    .qty-input {
-      width: 50px !important;
-      padding: 7px 3px !important;
-      text-align: center;
-      font-weight: 800;
-      font-size: 14px !important;
-      border-radius: 9px !important;
-    }
-    .btn-del-item {
-      width: 32px;
-      height: 36px;
-      border-radius: 9px;
-      border: none;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* FIRME TOUCH */
-    .sig-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-    .sig-title {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--navy);
-    }
-    .btn-clear-sig {
-      background: #fff1f2;
-      color: #e11d48;
-      border: 1px solid #fecdd3;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sig-canvas {
-      width: 100%;
-      height: 160px;
-      border: 2px dashed #cbd5e1;
-      border-radius: 12px;
-      background: #fff;
-      touch-action: none;
-      display: block;
-    }
-    .sig-hint {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    /* BOTTOM BAR */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid #e2e8f0;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 30;
-    }
-    .bottom-total-lbl {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .bottom-total-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    /* ANTEPRIMA E STAMPA A4 */
-    .a4-scroll {
-      overflow-x: auto;
-      padding-bottom: 10px;
-      display: flex;
-      justify-content: center;
-    }
-    .a4-sheet {
-      background: #fff;
-      width: 210mm;
-      min-height: 297mm;
-      margin: 0 auto;
-      padding: 8mm;
-      border: 1px solid #cbd5e1;
-      color: #000;
-      font-family: Arial, Helvetica, sans-serif;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    }
-    /* Adatta l'intero foglio A4 allo schermo dell'iPhone */
-    @media (max-width: 820px) {
-      .a4-scroll {
-        overflow: hidden;
-        padding: 4px 0 12px;
-      }
-      .a4-sheet {
-        zoom: 0.46;
-        margin: 0 auto;
-      }
-    }
-    .a4-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      border: 1px solid #000;
-    }
-    .a4-header-left {
-      width: 42%;
-      padding: 6px 8px;
-      border-right: 1px solid #000;
-    }
-    .a4-logo svg {
-      height: 54px;
-      width: auto;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .a4-logo img {
-      max-height: 62px;
-      width: auto;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .a4-mitt-details {
-      font-size: 8.5px;
-      line-height: 1.3;
-      font-weight: 700;
-    }
-    .a4-doc-title {
-      font-size: 9px;
-      font-weight: 800;
-      margin-top: 4px;
-      padding-top: 3px;
-      border-top: 1px solid #000;
-    }
-    .a4-doc-sub {
-      font-size: 7.5px;
-      font-weight: 600;
-    }
-    .a4-header-right {
-      width: 58%;
-      display: flex;
-      flex-direction: column;
-    }
-    .a4-box {
-      padding: 4px 6px;
-      border-bottom: 1px solid #000;
-      font-size: 8.5px;
-      min-height: 24px;
-    }
-    .a4-box:last-child { border-bottom: none; }
-    .a4-lbl {
-      font-size: 7px;
-      font-weight: 800;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 1px;
-    }
-    .a4-row-2 {
-      display: flex;
-      border-bottom: 1px solid #000;
-    }
-    .a4-row-2 > div {
-      flex: 1;
-      padding: 4px 6px;
-      font-size: 8.5px;
-    }
-    .a4-row-2 > div:first-child { border-right: 1px solid #000; }
-
-    .a4-section-bar {
-      text-align: center;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      border-left: 1px solid #000;
-      border-right: 1px solid #000;
-      padding: 3px;
-      background: #f8fafc;
-    }
-    .a4-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-    .a4-table th, .a4-table td {
-      border: 1px solid #000;
-      padding: 2px 3px;
-      font-size: 7px;
-      line-height: 1.15;
-      vertical-align: middle;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .a4-table th {
-      font-size: 7px;
-      font-weight: 800;
-      background: #f1f5f9;
-      text-align: center;
-    }
-    .col-qta { width: 5.5%; text-align: center; font-weight: 800; }
-    .col-desc { width: 27.83%; text-align: left; }
-
-    .a4-footer-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 8px;
-      font-weight: 700;
-      padding: 4px 2px;
-    }
-    .a4-signatures {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      border: 1px solid #000;
-      min-height: 28mm;
-    }
-    .a4-sig-cell {
-      padding: 4px 6px;
-      font-size: 7.5px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid #000;
-    }
-    .a4-sig-cell:last-child { border-right: none; }
-    .a4-sig-title {
-      font-weight: 800;
-      text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 2px;
-    }
-    .a4-sig-img {
-      max-height: 18mm;
-      max-width: 100%;
-      margin: 0 auto;
-      display: block;
-      object-fit: contain;
-    }
-    .a4-stamp-text {
-      text-align: center;
-      font-size: 7.5px;
-      line-height: 1.25;
-      margin-top: 2px;
-    }
-    .a4-notes {
-      border: 1px solid #000;
-      border-top: none;
-      padding: 4px 6px;
-      font-size: 7.5px;
-      min-height: 10mm;
-    }
-
-    @media print {
-      @page { size: A4 portrait; margin: 0; }
-      body { background: #fff; padding: 0; }
-      .app-header, .tabs-bar, .bottom-bar, .no-print,
-      #tab-dati, #tab-beni, #tab-firme { display: none !important; }
-      .container { margin: 0; padding: 0; max-width: none; }
-      #tab-anteprima { display: block !important; }
-      .a4-scroll { overflow: visible; padding: 0; display: block; }
-      .a4-sheet {
-        zoom: 1 !important;
-        border: none;
-        box-shadow: none;
-        margin: 0;
-        width: 210mm;
-        min-height: 297mm;
-        padding: 6mm;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- HEADER -->
-  <header class="app-header">
-    <div class="header-top">
-      <div class="header-brand" id="headerLogo"></div>
-      <div class="header-actions">
-        <button class="btn-icon" onclick="resetDoc()" title="Nuovo DDT">↺</button>
-        <button class="btn-primary" onclick="goTab('tab-anteprima')">🖨 Anteprima A4</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- TABS -->
-  <nav class="tabs-bar">
-    <button class="tab-btn active" data-tab="tab-dati">📄 1. Dati DDT</button>
-    <button class="tab-btn" data-tab="tab-beni">2. Rullino Beni <span class="badge" id="badgeCount">0</span></button>
-    <button class="tab-btn" data-tab="tab-firme">3. Firme e Note</button>
-    <button class="tab-btn" data-tab="tab-anteprima">4. Anteprima A4</button>
-  </nav>
-
-  <main class="container">
-    <!-- TAB 1: DATI DDT -->
-    <section id="tab-dati" class="tab-panel active">
-      <div class="card">
-        <h2 class="card-title">Dati Aziendali Mittente</h2>
-        <p class="card-sub">Modificabili e salvati automaticamente</p>
-        <div class="logo-preview-box" id="settingsLogo"></div>
-        <div class="grid-2" style="margin-bottom:12px;">
-          <label class="btn-dark" style="text-align:center; cursor:pointer; margin:0;">
-            Carica logo JPG/PNG
-            <input type="file" id="logoFile" accept="image/*" style="display:none;" />
-          </label>
-          <button class="btn-outline" type="button" onclick="resetLogo()">Ripristina SVG</button>
-        </div>
-        <div class="field">
-          <label for="mittName">Ragione Sociale</label>
-          <input id="mittName" type="text" value="SERVIZIO PONTEGGI S.R.L." oninput="saveSettings()" />
-        </div>
-        <div class="field">
-          <label for="mittAddr">Indirizzo Sede</label>
-          <input id="mittAddr" type="text" value="VIA PIETRO WUHRER 41 - 00133 ROMA" oninput="saveSettings()" />
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="mittPiva">P.IVA</label>
-            <input id="mittPiva" type="text" value="15139501009" oninput="saveSettings()" />
-          </div>
-          <div class="field">
-            <label for="mittTel">Telefono</label>
-            <input id="mittTel" type="text" value="06/64834362" oninput="saveSettings()" />
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">Estremi Documento di Trasporto</h2>
-        <div class="grid-2">
-          <div class="field">
-            <label for="ddtNum">Numero DDT</label>
-            <input id="ddtNum" type="text" placeholder="es. 001/2027" oninput="saveDraft()" />
-          </div>
-          <div class="field">
-            <label for="ddtDate">Data</label>
-            <input id="ddtDate" type="date" oninput="saveDraft()" />
-          </div>
-          <div class="field">
-            <label for="ddtTime">Ora inizio trasporto</label>
-            <input id="ddtTime" type="time" oninput="saveDraft()" />
-          </div>
-          <div class="field">
-            <label for="trasportoCura">Trasporto a cura di</label>
-            <select id="trasportoCura" onchange="saveDraft()">
-              <option value="Mittente">Mittente</option>
-              <option value="Destinatario">Destinatario</option>
-              <option value="Vettore">Vettore</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="destinatario">Destinatario</label>
-          <input id="destinatario" type="text" placeholder="Ragione sociale o nominativo cliente" oninput="saveDraft()" />
-        </div>
-        <div class="field">
-          <label for="luogoDest">Luogo di Destinazione</label>
-          <input id="luogoDest" type="text" placeholder="Via, n. civico, CAP, Città" oninput="saveDraft()" />
-        </div>
-        <div class="field">
-          <label for="luogoProv">Luogo di Provenienza</label>
-          <input id="luogoProv" type="text" value="Via Pietro Wuhrer, 41 - 00133 ROMA" oninput="saveDraft()" />
-        </div>
-        <div class="field">
-          <label for="causale">Causale di trasporto</label>
-          <input id="causale" type="text" value="Conto lavoro / Noleggio" oninput="saveDraft()" />
-        </div>
-        <div class="field">
-          <label for="targaCond">Targa mezzi / Conducente</label>
-          <input id="targaCond" type="text" placeholder="es. AB 123 CD - Mario Rossi" oninput="saveDraft()" />
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: RULLINO BENI -->
-    <section id="tab-beni" class="tab-panel">
-      <div class="rullino-banner">
-        <div class="rullino-banner-title">Rullino Beni (<span id="totalItemsCount">105</span> voci)</div>
-        <div class="rullino-banner-actions">
-          <span class="pill-orange" id="bannerStats">0 righe • 0 pz</span>
-          <button class="pill-dark" type="button" onclick="clearAllQty()">Azzera quantità</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <input type="text" id="searchItem" placeholder="🔍 Cerca bene (es. A31, basetta, tubo zinc...)" oninput="renderRullino()" />
-        <div class="filter-row">
-          <button class="filter-btn active" id="fltAll" onclick="setFilter('all')">Tutti</button>
-          <button class="filter-btn" id="fltSel" onclick="setFilter('selected')">Solo selezionati (&gt; 0)</button>
-        </div>
-        <div class="add-extra-row">
-          <input type="text" id="extraName" placeholder="Aggiungi voce extra personalizzata" />
-          <button class="btn-primary" type="button" onclick="addExtraItem()">+ Aggiungi</button>
-        </div>
-        <div id="rullinoList"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: FIRME E NOTE -->
-    <section id="tab-firme" class="tab-panel">
-      <div class="card">
-        <h2 class="card-title">Note aggiuntive</h2>
-        <textarea id="note" rows="3" placeholder="Eventuali annotazioni, riferimenti di cantiere, colli, ecc..." oninput="saveDraft()"></textarea>
-      </div>
-
-      <div class="card">
-        <div class="sig-header">
-          <span class="sig-title">Firma Conducente</span>
-          <button class="btn-clear-sig" type="button" onclick="clearSig('sigCond')">Cancella firma</button>
-        </div>
-        <canvas id="sigCond" class="sig-canvas"></canvas>
-        <div class="sig-hint">Firma con il dito o mouse nel riquadro</div>
-      </div>
-
-      <div class="card">
-        <div class="sig-header">
-          <span class="sig-title">Firma Destinatario</span>
-          <button class="btn-clear-sig" type="button" onclick="clearSig('sigDest')">Cancella firma</button>
-        </div>
-        <canvas id="sigDest" class="sig-canvas"></canvas>
-        <div class="sig-hint">Firma con il dito o mouse nel riquadro</div>
-      </div>
-
-      <div class="card">
-        <p class="card-sub" style="margin-bottom:10px;">Salva una copia di backup della bozza o ricaricane una precedente.</p>
-        <div class="grid-2">
-          <button class="btn-dark" type="button" onclick="exportJson()">↓ Esporta JSON</button>
-          <label class="btn-outline" style="text-align:center; cursor:pointer; margin:0;">
-            ↑ Importa JSON
-            <input type="file" id="importJsonFile" accept="application/json" style="display:none;" />
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: ANTEPRIMA A4 -->
-    <section id="tab-anteprima" class="tab-panel">
-      <div class="card no-print">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:12px;">
-          <input type="checkbox" id="onlyPositive" onchange="renderA4()" style="width:18px; height:18px;" />
-          <span>Solo beni con quantità &gt; 0</span>
-        </label>
-        <div class="grid-2">
-          <button class="btn-outline" type="button" onclick="goTab('tab-dati')">Modifica dati</button>
-          <button class="btn-primary" style="justify-content:center;" type="button" onclick="window.print()">🖨 Stampa / Salva PDF</button>
-        </div>
-      </div>
-
-      <div class="a4-scroll">
-        <div class="a4-sheet">
-          <div class="a4-header">
-            <div class="a4-header-left">
-              <div class="a4-logo" id="a4Logo"></div>
-              <div class="a4-mitt-details">
-                P.IVA <span id="outMittPiva"></span><br />
-                <span id="outMittAddr"></span><br />
-                Tel. <span id="outMittTel"></span>
-              </div>
-              <div class="a4-doc-title">DOCUMENTO DI TRASPORTO</div>
-              <div class="a4-doc-sub">DPR 472 DEL 14-08-1996 – DPR 696 DEL 21-12-1996</div>
-            </div>
-            <div class="a4-header-right">
-              <div class="a4-box">
-                <span class="a4-lbl">Destinatario:</span>
-                <span id="outDest"></span>
-              </div>
-              <div class="a4-box">
-                <span class="a4-lbl">Luogo destinazione:</span>
-                <span id="outLuogoDest"></span>
-              </div>
-              <div class="a4-box">
-                <span class="a4-lbl">Luogo provenienza:</span>
-                <span id="outLuogoProv"></span>
-              </div>
-              <div class="a4-row-2">
-                <div>
-                  <span class="a4-lbl">Data:</span>
-                  <span id="outDate"></span>
-                </div>
-                <div>
-                  <span class="a4-lbl">N.</span>
-                  <span id="outNum"></span>
-                </div>
-              </div>
-              <div class="a4-row-2" style="border-bottom:none;">
-                <div>
-                  <span class="a4-lbl">Causale di trasporto:</span>
-                  <span id="outCausale"></span>
-                </div>
-                <div>
-                  <span class="a4-lbl">Inizio del trasporto (Ora) / A cura di:</span>
-                  <span id="outTime"></span> – <span id="outCura"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="a4-section-bar">Ponteggio Prefabbricato</div>
-          <table class="a4-table">
-            <thead>
-              <tr>
-                <th class="col-qta">Q.tà</th>
-                <th class="col-desc">descrizione articolo</th>
-                <th class="col-qta">Q.tà</th>
-                <th class="col-desc">descrizione articolo</th>
-                <th class="col-qta">Q.tà</th>
-                <th class="col-desc">descrizione articolo</th>
-              </tr>
-            </thead>
-            <tbody id="a4Body"></tbody>
-          </table>
-
-          <div class="a4-footer-top">
-            <div>TARGA MEZZI / CONDUCENTE: <span id="outTarga"></span></div>
-            <div>TOTALE PEZZI: <span id="outTotalPz">0</span></div>
-          </div>
-
-          <div class="a4-signatures">
-            <div class="a4-sig-cell">
-              <div class="a4-sig-title">Mittente</div>
-              <div class="a4-stamp-text">
-                <strong id="outStampName"></strong><br />
-                <span id="outStampAddr"></span><br />
-                P.IVA <span id="outStampPiva"></span><br />
-                Tel. <span id="outStampTel"></span>
-              </div>
-            </div>
-            <div class="a4-sig-cell">
-              <div class="a4-sig-title">Firma Conducente</div>
-              <img id="outSigCond" class="a4-sig-img" alt="" />
-            </div>
-            <div class="a4-sig-cell">
-              <div class="a4-sig-title">Firma Destinatario</div>
-              <img id="outSigDest" class="a4-sig-img" alt="" />
-            </div>
-          </div>
-          <div class="a4-notes">
-            <strong>NOTE:</strong> <span id="outNote"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- BOTTOM BAR -->
-  <div class="bottom-bar">
-    <div>
-      <div class="bottom-total-lbl">Totale rullino</div>
-      <div class="bottom-total-val" id="bottomStats">0 righe • 0 pz</div>
-    </div>
-    <button class="btn-primary" type="button" onclick="goTab('tab-anteprima'); window.print();">🖨 Stampa A4</button>
-  </div>
-
-  <script>
-    // Logo SVG ridisegnato fedelmente dalla foto originale
-    const SVG_LOGO_HORIZONTAL = `
-      <svg viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg">
-        <g fill="none" stroke="#ff3b0a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="26" y1="170" x2="26" y2="54" />
-          <line x1="26" y1="54" x2="108" y2="18" />
-          <line x1="26" y1="54" x2="108" y2="106" />
-          <line x1="26" y1="142" x2="108" y2="106" />
-        </g>
-        <text x="150" y="130" fill="#ff3b0a" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="1.2">SERVIZIO<tspan font-size="16" font-weight="700" dx="4">srl</tspan></text>
-        <text x="150" y="170" fill="#ff3b0a" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="1.2">PONTEGGI</text>
-      </svg>`;
-
-    const SVG_LOGO_VERTICAL = `
-      <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
-        <g fill="none" stroke="#ff3b0a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" transform="translate(88, 6) scale(0.68)">
-          <line x1="26" y1="168" x2="26" y2="52" />
-          <line x1="26" y1="52" x2="108" y2="16" />
-          <line x1="26" y1="52" x2="108" y2="104" />
-          <line x1="26" y1="140" x2="108" y2="104" />
-        </g>
-        <text x="130" y="162" text-anchor="middle" fill="#ff3b0a" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="1">SERVIZIO<tspan font-size="14" font-weight="700" dx="4">srl</tspan></text>
-        <text x="130" y="198" text-anchor="middle" fill="#ff3b0a" font-family="'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="1">PONTEGGI</text>
-      </svg>`;
-
-    // Elenco completo (3 colonne dal DDT originale)
-    const DEFAULT_ITEMS = [
-      // Colonna 1
-      "TELAI CARPED A31 ZINC",
-      "TELAIO INFERIORE PARTENZA STRETTA A31",
-      "TELAIO SUPERIORE PARTENZA STRETTA A31",
-      "TELAIO PART. LARGA MT 1,50 A31",
-      "MEZZO TELAIO DA 1m A31",
-      "CORRENTE A31 ZINC - 180",
-      "CORRENTE A31 ZINC - 150",
-      "CORRENTE A31 ZINC - 105",
-      "DIAGONALI CARPED A31 - 180",
-      "DIAGONALI CARPED A31 - 150",
-      "DIAGONALI CARPED A31 - 105",
-      "FERMAPIEDI 180 CARPED A31",
-      "FERMAPIEDI 150 CARPED A31",
-      "FERMAPIEDE 105 A CARPED A31",
-      "TAVOLA ZINC 50X180 CARPED A31",
-      "TAVOLA ZINC 50X150 CRAPED A31",
-      "TAVOLA ZINC 50X105 CARPED A31",
-      "TAVOLA ZINC 50X75 CARPED A31",
-      "TAVOLA 1,80 X 0,20 CARPED A31",
-      "TAVOLA 1,50 X 0,20 CARPED A31",
-      "BOTOLA 1,80X0,50 CARPED",
-      "SCALA ZINCATA",
-      "CANCELLETTO CARPED",
-      "TACCHI IN LEGNO",
-      "TACCHI GIALLI",
-      "BASETTA REG CM.100",
-      "BASETTA REG CM.75",
-      "BASETTA REG CM.50",
-      "BASETTA REG CM.35",
-      "BASETTA SEMPLICE - FISSA",
-      "BASETTA PIEGHEVOLE",
-      "LEGATURE PRONTE DA 0,50",
-      "LEGATURE PRONTE DA 0,30",
-      "PARASASSO DA MT 2,00",
-      "TRIANGOLI IN LEGNO",
-      "TRIANGOLO PREFABBRICATO",
-      "STOP NORMALI",
-      "STOP PER RESINA - CAPPOTTO",
-      "RESINA + BECCUCCIO",
-      "PISTOLA PER RESINA",
-      "TERMINALE A31 MT.1",
-      "TERMINALE A31 MT.2",
-      // Colonna 2
-      "TRAVE CARRAIA 5,40 A",
-      "TRAVE CARRAIA 3,60 A",
-      "TAVOLE IN LEGNO DA 4,00",
-      "TAVOLE IN LEGNO DA 3,00",
-      "TAVOLE IN LEGNO DA 2,00",
-      "TAVOLE IN LEGNO DA 1,50",
-      "TAVOLE IN LEGNO DA 1,30",
-      "TAVOLE IN LEGNO DA 1,00",
-      "GIUNTO 4 BULLONI",
-      "GIUNTO GIREVOLE",
-      "GIUNNTO (A \"T\") PZ",
-      "COPRI GIUNTI",
-      "TUBO ZINC DA 6,00",
-      "TUBO ZINC DA 5,40",
-      "TUBO ZINC DA 5,00",
-      "TUBO ZINC DA 4,50",
-      "TUBO ZINC DA 4,00",
-      "TUBO ZINC DA 3,60",
-      "TUBO ZINC DA 3,00",
-      "TUBO ZINC DA 2,70",
-      "TUBO ZINC DA 2,50",
-      "TUBO ZINC DA 2,20",
-      "TUBO ZINC DA 2,00",
-      "TUBO ZINC DA 1,80",
-      "TUBO ZINC DA 1,50",
-      "TUBO ZINC DA 1,20",
-      "TUBO ZINC DA 1,00",
-      "TUBO ZINC DA 0,90",
-      "TUBO ZINC DA 0,80",
-      "TUBO ZINC DA 0,70",
-      "TUBO ZINC DA 0,60",
-      "TUBO ZINC DA 0,50",
-      "TUBO ZINC DA 0,40",
-      "TUBO ZINC DA 0,30",
-      "TRALICCIO IN ACC LW45 - 425 - LAYHER",
-      "TRALICCIO IN ACC LW45 - 325 - LAYHER",
-      "TRALICCIO IN ACC LW45 - 225 - LAYHER",
-      "SPINOTTO PER TRALICCIO LAYHER",
-      "MENSOLA DA 105",
-      "PUNTONE PER MENSOLA DA 105",
-      "MENSOLA DA 55 CM",
-      "PUNTONE PER MENSOLA DA 55",
-      // Colonna 3
-      "BARRA FILETTATA M14 + BULLONI",
-      "BARRA FILETTATA M12 + BULLONI",
-      "SPINOTTO",
-      "CONTENITORE PER N. 46 TAVOLE",
-      "CONTENITORE 36 TELAI C. - 1M",
-      "CONTENITORE 36 TELAI C. - 2M",
-      "CONTENITORE DA 200 ZINC. PZ",
-      "TIRANTE ZINC. PER CONTENITORI DA 2,0m - PZ",
-      "PIASTRA AL MURO PER TRALICCI - LAYHER",
-      "PIASTRA AL MURO - 0,50 DEDALO",
-      "PIASTRA AL MURO - 0,20 DALMINE",
-      "RETE ANTICADUTA PER TETTI",
-      "RETE ANTICADUTA PER CALCINACCI",
-      "RETE ROSSA",
-      "RETE DA PONTEGGIO DA M.",
-      "BARRE FILETTATE",
-      "TRAVERSE DA 105 (TUBI PRONTI)",
-      "SPINA VERME",
-      "CORDA",
-      "SECCHIO",
-      "TIRO COMPLETO CON PROLUNGA"
-    ];
-
-    let state = {
-      items: DEFAULT_ITEMS.map((name) => ({ name, qty: 0 })),
-      filter: "all",
-      customLogo: localStorage.getItem("sp_ddt_logo") || ""
-    };
-
-    // Logos
-    function renderLogos() {
-      const h = document.getElementById("headerLogo");
-      const s = document.getElementById("settingsLogo");
-      const a = document.getElementById("a4Logo");
-      if (state.customLogo) {
-        h.innerHTML = `<img src="${state.customLogo}" alt="Logo" />`;
-        s.innerHTML = `<img src="${state.customLogo}" alt="Logo" />`;
-        a.innerHTML = `<img src="${state.customLogo}" alt="Logo" />`;
-      } else {
-        h.innerHTML = SVG_LOGO_HORIZONTAL;
-        s.innerHTML = SVG_LOGO_VERTICAL;
-        a.innerHTML = SVG_LOGO_HORIZONTAL;
-      }
-    }
-
-    document.getElementById("logoFile").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.customLogo = ev.target.result;
-        localStorage.setItem("sp_ddt_logo", state.customLogo);
-        renderLogos();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function resetLogo() {
-      state.customLogo = "";
-      localStorage.removeItem("sp_ddt_logo");
-      renderLogos();
-    }
-
-    // Tabs
-    function goTab(id) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === id));
-      if (id === "tab-anteprima") renderA4();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => goTab(btn.dataset.tab));
-    });
-
-    // Settings
-    function saveSettings() {
-      const data = {
-        name: document.getElementById("mittName").value,
-        addr: document.getElementById("mittAddr").value,
-        piva: document.getElementById("mittPiva").value,
-        tel: document.getElementById("mittTel").value
-      };
-      localStorage.setItem("sp_ddt_settings", JSON.stringify(data));
-    }
-    function loadSettings() {
-      const raw = localStorage.getItem("sp_ddt_settings");
-      if (!raw) return;
-      try {
-        const d = JSON.parse(raw);
-        if (d.name) document.getElementById("mittName").value = d.name;
-        if (d.addr) document.getElementById("mittAddr").value = d.addr;
-        if (d.piva) document.getElementById("mittPiva").value = d.piva;
-        if (d.tel) document.getElementById("mittTel").value = d.tel;
-      } catch (e) {}
-    }
-
-    // Rullino
-    function setFilter(f) {
-      state.filter = f;
-      document.getElementById("fltAll").classList.toggle("active", f === "all");
-      document.getElementById("fltSel").classList.toggle("active", f === "selected");
-      renderRullino();
-    }
-
-    function updateStats() {
-      let rows = 0, pz = 0;
-      state.items.forEach((it) => {
-        const q = Number(it.qty) || 0;
-        if (q > 0) { rows++; pz += q; }
-      });
-      const txt = `${rows} righe • ${pz} pz`;
-      document.getElementById("badgeCount").textContent = rows;
-      document.getElementById("bannerStats").textContent = txt;
-      document.getElementById("bottomStats").textContent = txt;
-      document.getElementById("totalItemsCount").textContent = state.items.length;
-    }
-
-    function renderRullino() {
-      const q = document.getElementById("searchItem").value.trim().toLowerCase();
-      const list = document.getElementById("rullinoList");
-      list.innerHTML = "";
-      state.items.forEach((item, idx) => {
-        if (state.filter === "selected" && (!item.qty || Number(item.qty) <= 0)) return;
-        if (q && !item.name.toLowerCase().includes(q)) return;
-        const row = document.createElement("div");
-        row.className = "item-row";
-        row.innerHTML = `
-          <input class="item-name-input" type="text" value="${item.name.replace(/"/g, '&quot;')}" oninput="setName(${idx}, this.value)" />
-          <div class="qty-stepper">
-            <button class="step-btn step-minus" type="button" onclick="chgQty(${idx}, -1)">−</button>
-            <input class="qty-input" type="number" min="0" value="${item.qty}" oninput="setQty(${idx}, this.value)" />
-            <button class="step-btn step-plus" type="button" onclick="chgQty(${idx}, 1)">+</button>
-            <button class="btn-del-item" type="button" onclick="deleteItem(${idx})" title="Elimina riga">×</button>
-          </div>
-        `;
-        list.appendChild(row);
-      });
-      updateStats();
-    }
-
-    function setName(idx, val) {
-      state.items[idx].name = val;
-      saveDraft();
-    }
-    function deleteItem(idx) {
-      state.items.splice(idx, 1);
-      saveDraft();
-      renderRullino();
-    }
-    function chgQty(idx, delta) {
-      const next = Math.max(0, (Number(state.items[idx].qty) || 0) + delta);
-      state.items[idx].qty = next;
-      saveDraft();
-      renderRullino();
-    }
-    function setQty(idx, val) {
-      state.items[idx].qty = Math.max(0, Number(val) || 0);
-      saveDraft();
-      updateStats();
-    }
-    function clearAllQty() {
-      state.items.forEach((i) => (i.qty = 0));
-      saveDraft();
-      renderRullino();
-    }
-    function addExtraItem() {
-      const inp = document.getElementById("extraName");
-      const name = inp.value.trim().toUpperCase();
-      if (!name) return;
-      state.items.push({ name, qty: 1 });
-      inp.value = "";
-      saveDraft();
-      renderRullino();
-    }
-
-    // Signatures
-    function initSig(canvasId) {
-      const canvas = document.getElementById(canvasId);
-      const ctx = canvas.getContext("2d");
-      let drawing = false;
-      function resize() {
-        const rect = canvas.getBoundingClientRect();
-        if (rect.width === 0) return;
-        const prev = canvas.toDataURL();
-        canvas.width = rect.width * 2;
-        canvas.height = 160 * 2;
-        ctx.scale(2, 2);
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = "round";
-        ctx.strokeStyle = "#0f172a";
-        const img = new Image();
-        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, 160);
-        img.src = prev;
-      }
-      window.addEventListener("resize", resize);
-      setTimeout(resize, 200);
-
-      function getPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        const t = e.touches ? e.touches[0] : e;
-        return { x: t.clientX - rect.left, y: t.clientY - rect.top };
-      }
-      function start(e) {
-        e.preventDefault();
-        drawing = true;
-        const p = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      }
-      function move(e) {
-        if (!drawing) return;
-        e.preventDefault();
-        const p = getPos(e);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      }
-      function end() { drawing = false; }
-
-      canvas.addEventListener("mousedown", start);
-      canvas.addEventListener("mousemove", move);
-      window.addEventListener("mouseup", end);
-      canvas.addEventListener("touchstart", start, { passive: false });
-      canvas.addEventListener("touchmove", move, { passive: false });
-      window.addEventListener("touchend", end);
-    }
-    function clearSig(id) {
-      const c = document.getElementById(id);
-      c.getContext("2d").clearRect(0, 0, c.width, c.height);
-    }
-
-    // Draft Save / Load
-    function getDraft() {
-      return {
-        ddtNum: document.getElementById("ddtNum").value,
-        ddtDate: document.getElementById("ddtDate").value,
-        ddtTime: document.getElementById("ddtTime").value,
-        trasportoCura: document.getElementById("trasportoCura").value,
-        destinatario: document.getElementById("destinatario").value,
-        luogoDest: document.getElementById("luogoDest").value,
-        luogoProv: document.getElementById("luogoProv").value,
-        causale: document.getElementById("causale").value,
-        targaCond: document.getElementById("targaCond").value,
-        note: document.getElementById("note").value,
-        items: state.items
-      };
-    }
-    function saveDraft() {
-      localStorage.setItem("sp_ddt_draft", JSON.stringify(getDraft()));
-    }
-    function loadDraft() {
-      const raw = localStorage.getItem("sp_ddt_draft");
-      if (!raw) return;
-      try {
-        const d = JSON.parse(raw);
-        if (d.ddtNum) document.getElementById("ddtNum").value = d.ddtNum;
-        if (d.ddtDate) document.getElementById("ddtDate").value = d.ddtDate;
-        if (d.ddtTime) document.getElementById("ddtTime").value = d.ddtTime;
-        if (d.trasportoCura) document.getElementById("trasportoCura").value = d.trasportoCura;
-        if (d.destinatario) document.getElementById("destinatario").value = d.destinatario;
-        if (d.luogoDest) document.getElementById("luogoDest").value = d.luogoDest;
-        if (d.luogoProv) document.getElementById("luogoProv").value = d.luogoProv;
-        if (d.causale) document.getElementById("causale").value = d.causale;
-        if (d.targaCond) document.getElementById("targaCond").value = d.targaCond;
-        if (d.note) document.getElementById("note").value = d.note;
-        if (Array.isArray(d.items) && d.items.length) state.items = d.items;
-      } catch (e) {}
-    }
-
-    function resetDoc() {
-      if (!confirm("Vuoi azzerare i campi e le quantità per un nuovo DDT?")) return;
-      document.getElementById("ddtNum").value = "";
-      document.getElementById("destinatario").value = "";
-      document.getElementById("luogoDest").value = "";
-      document.getElementById("targaCond").value = "";
-      document.getElementById("note").value = "";
-      state.items = DEFAULT_ITEMS.map((name) => ({ name, qty: 0 }));
-      clearSig("sigCond");
-      clearSig("sigDest");
-      saveDraft();
-      renderRullino();
-    }
-
-    // Export / Import JSON
-    function exportJson() {
-      const blob = new Blob([JSON.stringify(getDraft(), null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `ddt_${document.getElementById("ddtNum").value || "bozza"}.json`;
-      a.click();
-    }
-    document.getElementById("importJsonFile").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          localStorage.setItem("sp_ddt_draft", ev.target.result);
-          loadDraft();
-          renderRullino();
-          alert("Bozza importata!");
-        } catch (err) {
-          alert("File JSON non valido.");
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="DDT Servizio Ponteggi">
+    <title>DDT Condor / Carped A31 - SERVIZIO PONTEGGI SRL</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandOrange: '#FF3B00',
+                        brandOrangeDark: '#e03400',
+                        brandOrangeLight: '#fff1ed'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
         }
-      };
-      reader.readAsText(file);
-    });
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
 
-    // Render A4
-    function renderA4() {
-      const mName = document.getElementById("mittName").value;
-      const mAddr = document.getElementById("mittAddr").value;
-      const mPiva = document.getElementById("mittPiva").value;
-      const mTel = document.getElementById("mittTel").value;
+        /* Rimuove le frecce dagli input numerici */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
 
-      document.getElementById("outMittPiva").textContent = mPiva;
-      document.getElementById("outMittAddr").textContent = mAddr;
-      document.getElementById("outMittTel").textContent = mTel;
-      document.getElementById("outStampName").textContent = mName;
-      document.getElementById("outStampAddr").textContent = mAddr;
-      document.getElementById("outStampPiva").textContent = mPiva;
-      document.getElementById("outStampTel").textContent = mTel;
+        /* Scrollbar personalizzata per il rullino */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
 
-      const d = document.getElementById("ddtDate").value;
-      document.getElementById("outDate").textContent = d ? d.split("-").reverse().join("/") : "";
-      document.getElementById("outNum").textContent = document.getElementById("ddtNum").value;
-      document.getElementById("outTime").textContent = document.getElementById("ddtTime").value;
-      document.getElementById("outCura").textContent = document.getElementById("trasportoCura").value;
-      document.getElementById("outDest").textContent = document.getElementById("destinatario").value;
-      document.getElementById("outLuogoDest").textContent = document.getElementById("luogoDest").value;
-      document.getElementById("outLuogoProv").textContent = document.getElementById("luogoProv").value;
-      document.getElementById("outCausale").textContent = document.getElementById("causale").value;
-      document.getElementById("outTarga").textContent = document.getElementById("targaCond").value;
-      document.getElementById("outNote").textContent = document.getElementById("note").value;
+        /* Canvas firme */
+        .signature-canvas {
+            touch-action: none;
+            cursor: crosshair;
+            background-color: #ffffff;
+        }
 
-      const onlyPos = document.getElementById("onlyPositive").checked;
-      const list = onlyPos ? state.items.filter((i) => Number(i.qty) > 0) : state.items;
-      const totalPz = state.items.reduce((s, i) => s + (Number(i.qty) || 0), 0);
-      document.getElementById("outTotalPz").textContent = totalPz;
+        /* Nasconde scrollbar orizzontale sui link rapidi mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
 
-      const rows = Math.max(onlyPos ? 1 : 42, Math.ceil(list.length / 3));
-      const tbody = document.getElementById("a4Body");
-      tbody.innerHTML = "";
-      for (let r = 0; r < rows; r++) {
-        const c1 = list[r] || { name: "", qty: "" };
-        const c2 = list[r + rows] || { name: "", qty: "" };
-        const c3 = list[r + rows * 2] || { name: "", qty: "" };
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="col-qta">${Number(c1.qty) > 0 ? c1.qty : ""}</td>
-          <td class="col-desc">${c1.name || ""}</td>
-          <td class="col-qta">${Number(c2.qty) > 0 ? c2.qty : ""}</td>
-          <td class="col-desc">${c2.name || ""}</td>
-          <td class="col-qta">${Number(c3.qty) > 0 ? c3.qty : ""}</td>
-          <td class="col-desc">${c3.name || ""}</td>
-        `;
-        tbody.appendChild(tr);
-      }
+        /* Stili specifici per la stampa A4 su pagina unica */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 4mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: none !important;
+            }
+            #tab-panel-preview {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #a4-sheet {
+                width: 100% !important;
+                max-width: none !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .print-table-3col th,
+            .print-table-3col td {
+                border: 0.5pt solid #333333 !important;
+                padding: 1px 2.5px !important;
+                line-height: 1.1 !important;
+                white-space: nowrap !important;
+            }
+            .print-table-3col th {
+                font-size: 6px !important;
+            }
+            .print-table-3col td.qty-cell {
+                font-size: 6.5px !important;
+                font-weight: 700 !important;
+            }
+            .print-table-3col td.desc-cell {
+                font-size: 6px !important;
+            }
+            .a4-logo-mark {
+                width: 44px !important;
+                height: 78px !important;
+                flex-shrink: 0 !important;
+            }
+            .a4-logo-mark svg {
+                width: 44px !important;
+                height: 78px !important;
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
 
-      document.getElementById("outSigCond").src = document.getElementById("sigCond").toDataURL();
-      document.getElementById("outSigDest").src = document.getElementById("sigDest").toDataURL();
-    }
+    <!-- Notifiche Toast (no alert) -->
+    <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    // Init
-    const now = new Date();
-    document.getElementById("ddtDate").valueAsDate = now;
-    document.getElementById("ddtTime").value = now.toTimeString().slice(0, 5);
-    loadSettings();
-    loadDraft();
-    renderLogos();
-    renderRullino();
-    initSig("sigCond");
-    initSig("sigDest");
-    renderA4();
-  </script>
+    <!-- Modale di Conferma personalizzata (no confirm) -->
+    <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Conferma</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6">Vuoi procedere?</p>
+            <div class="flex justify-end gap-2.5">
+                <button id="confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Annulla</button>
+                <button id="confirm-ok" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-brandOrange hover:bg-brandOrangeDark transition">Conferma</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER AZIENDALE -->
+    <header class="no-print sticky top-0 z-30 bg-white text-slate-900 shadow-sm border-b-2 border-brandOrange">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo ufficiale SVG / Custom -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="header-logo-container" class="shrink-0 flex items-center justify-center bg-white rounded-lg p-0.5">
+                    <!-- Popolato da JS -->
+                </div>
+                <div class="min-w-0 border-l border-slate-200 pl-3 hidden sm:block">
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate leading-tight">SERVIZIO PONTEGGI S.R.L.</h1>
+                    <p class="text-[11px] text-slate-500 font-medium truncate">DDT Modello Condor / Carped A31</p>
+                </div>
+            </div>
+
+            <!-- Azioni rapide header -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="askResetAll()" title="Nuovo DDT / Azzera tutto" class="flex items-center gap-1.5 bg-slate-100 hover:bg-red-50 hover:text-red-600 active:scale-95 text-slate-700 font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 transition">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">Nuovo DDT</span>
+                </button>
+                <button onclick="switchTab('preview')" class="flex items-center gap-1.5 bg-brandOrange hover:bg-brandOrangeDark active:scale-95 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Anteprima A4</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- NAVIGAZIONE RAPIDA (ANCORE SU PAGINA UNICA) -->
+        <div class="bg-slate-50 border-t border-slate-200">
+            <nav class="max-w-6xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar" aria-label="Sezioni">
+                <a href="#tab-panel-dati" class="flex-1 min-w-[105px] py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-700 hover:text-brandOrange flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>1. Dati DDT</span>
+                </a>
+                <a href="#tab-panel-beni" class="flex-1 min-w-[125px] py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-700 hover:text-brandOrange flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+                    <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                    <span>2. Rullino Beni</span>
+                    <span id="tab-badge-qty" class="ml-1 bg-brandOrange text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+                </a>
+                <a href="#tab-panel-firme" class="flex-1 min-w-[120px] py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-700 hover:text-brandOrange flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                    <span>3. Firme e Note</span>
+                </a>
+                <a href="#tab-panel-preview" class="flex-1 min-w-[125px] py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-700 hover:text-brandOrange flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>4. Anteprima A4</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENUTO PRINCIPALE (TUTTO SU UN'UNICA PAGINA SCORREVOLE) -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 pb-24 space-y-6">
+
+        <!-- SEZIONE 1: DATI DDT -->
+        <section id="tab-panel-dati" class="no-print space-y-4 scroll-mt-32">
+            <!-- Dati Aziendali Precompilati e Modificabili + Logo Personalizzato -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                    <h2 class="text-sm font-extrabold uppercase tracking-wider text-brandOrange">Dati Aziendali Mittente</h2>
+                    <span class="text-[11px] text-slate-400">Modificabili e salvati automaticamente</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                    <!-- Anteprima e upload logo -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-2.5">
+                        <div id="settings-logo-preview" class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-center min-h-[84px] w-full">
+                            <!-- Popolato da JS -->
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2 w-full">
+                            <label class="cursor-pointer flex-1 text-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg transition">
+                                <input id="logo-file-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                                Carica logo JPG/PNG
+                            </label>
+                            <button type="button" onclick="resetDefaultLogo()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg transition" title="Ripristina logo SVG ufficiale">
+                                Ripristina SVG
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Campi Mittente -->
+                    <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                            <label for="mittente-nome" class="block text-xs font-bold text-slate-700 mb-1">Ragione Sociale</label>
+                            <input id="mittente-nome" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-brandOrange focus:border-brandOrange outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="mittente-indirizzo" class="block text-xs font-bold text-slate-700 mb-1">Indirizzo Sede</label>
+                            <input id="mittente-indirizzo" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brandOrange outline-none">
+                        </div>
+                        <div>
+                            <label for="mittente-piva" class="block text-xs font-bold text-slate-700 mb-1">Partita IVA</label>
+                            <input id="mittente-piva" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brandOrange outline-none">
+                        </div>
+                        <div>
+                            <label for="mittente-tel" class="block text-xs font-bold text-slate-700 mb-1">Telefono</label>
+                            <input id="mittente-tel" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-brandOrange outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dati Documento e Trasporto -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+                <h2 class="text-sm font-extrabold uppercase tracking-wider text-brandOrange border-b border-slate-100 pb-2">Dati Documento e Trasporto</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="ddt-numero" class="block text-xs font-bold text-slate-700 mb-1">Numero DDT (N.)</label>
+                        <input id="ddt-numero" type="text" placeholder="es. 105/2026" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:ring-2 focus:ring-brandOrange outline-none">
+                    </div>
+                    <div>
+                        <label for="ddt-data" class="block text-xs font-bold text-slate-700 mb-1">Data</label>
+                        <input id="ddt-data" type="date" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brandOrange outline-none">
+                    </div>
+                    <div>
+                        <label for="ddt-ora" class="block text-xs font-bold text-slate-700 mb-1">Ora inizio trasporto</label>
+                        <input id="ddt-ora" type="time" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brandOrange outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="ddt-destinatario" class="block text-xs font-bold text-slate-700 mb-1">Destinatario (Ragione Sociale / Indirizzo / P.IVA)</label>
+                    <textarea id="ddt-destinatario" rows="2" placeholder="Inserisci i dati del destinatario..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brandOrange outline-none resize-y"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ddt-luogo-dest" class="block text-xs font-bold text-slate-700 mb-1">Luogo di Destinazione</label>
+                        <input id="ddt-luogo-dest" type="text" placeholder="Via, n. civico, CAP, Città" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brandOrange outline-none">
+                    </div>
+                    <div>
+                        <label for="ddt-luogo-prov" class="block text-xs font-bold text-slate-700 mb-1">Luogo di Provenienza</label>
+                        <input id="ddt-luogo-prov" type="text" placeholder="Via Pietro Wuhrer, 41 - 00133 ROMA" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brandOrange outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ddt-causale" class="block text-xs font-bold text-slate-700 mb-1">Causale di trasporto</label>
+                        <input id="ddt-causale" list="causali-suggestions" type="text" placeholder="Conto lavoro / Noleggio" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brandOrange outline-none">
+                        <datalist id="causali-suggestions">
+                            <option value="Conto lavoro / Noleggio"></option>
+                            <option value="Trasporto per cantiere"></option>
+                            <option value="Reso da cantiere"></option>
+                            <option value="Fine noleggio"></option>
+                            <option value="Conto deposito"></option>
+                            <option value="Vendita"></option>
+                        </datalist>
+                    </div>
+                    <div>
+                        <label for="ddt-cura" class="block text-xs font-bold text-slate-700 mb-1">Trasporto a cura di</label>
+                        <select id="ddt-cura" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold bg-white focus:ring-2 focus:ring-brandOrange outline-none">
+                            <option value="Mittente">Mittente</option>
+                            <option value="Destinatario">Destinatario</option>
+                            <option value="Vettore">Vettore</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="ddt-targa-conducente" class="block text-xs font-bold text-slate-700 mb-1">Targa mezzi / Conducente</label>
+                    <input id="ddt-targa-conducente" type="text" placeholder="es. AB 123 CD - Mario Rossi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-brandOrange outline-none">
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 2: RULLINO BENI (101 BENI PREDEFINITI) -->
+        <section id="tab-panel-beni" class="no-print space-y-4 scroll-mt-32">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Intestazione & Contatori -->
+                <div class="px-4 sm:px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="boxes" class="w-5 h-5 text-brandOrange"></i>
+                        <h2 class="font-bold text-sm sm:text-base uppercase tracking-wide">Rullino Beni (101 predefiniti)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="rullino-stats" class="text-xs font-extrabold bg-brandOrange text-white px-3 py-1 rounded-full">0 righe • 0 pz</span>
+                        <button onclick="askResetQuantities()" class="text-xs font-semibold bg-white/15 hover:bg-red-500 px-2.5 py-1 rounded-lg transition">Azzera quantità</button>
+                    </div>
+                </div>
+
+                <!-- Ricerca, Filtro e Voce Extra -->
+                <div class="p-3 sm:p-4 bg-slate-50 border-b border-slate-200 space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input id="search-input" type="text" placeholder="Cerca bene (es. A31, basetta, tubo zinc, layher...)" class="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-9 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brandOrange outline-none">
+                            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div class="flex rounded-xl bg-slate-200 p-1 shrink-0">
+                            <button id="filter-btn-all" onclick="setFilter('all')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition">Tutti</button>
+                            <button id="filter-btn-selected" onclick="setFilter('selected')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition">Solo selezionati (&gt; 0)</button>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <input id="custom-item-name" type="text" placeholder="Aggiungi voce extra personalizzata..." class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:ring-2 focus:ring-brandOrange outline-none">
+                        <button onclick="addCustomItem()" class="bg-brandOrange hover:bg-brandOrangeDark active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-1.5 shrink-0 transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Aggiungi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Intestazione colonne Rullino -->
+                <div class="flex items-center justify-between gap-2.5 px-3 sm:px-4 py-2 bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                    <span>Descrizione articolo</span>
+                    <span class="w-[148px] text-center shrink-0">Quantità</span>
+                </div>
+
+                <!-- Lista scorrevole a rullino -->
+                <div id="items-roller" class="max-h-[55vh] overflow-y-auto custom-scrollbar divide-y divide-slate-200">
+                    <!-- Popolato da JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 3: FIRME E NOTE -->
+        <section id="tab-panel-firme" class="no-print space-y-4 scroll-mt-32">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div>
+                    <label for="ddt-note" class="block text-sm font-extrabold uppercase tracking-wider text-brandOrange mb-2">Note aggiuntive</label>
+                    <textarea id="ddt-note" rows="3" placeholder="Eventuali annotazioni, riferimenti di cantiere, colli, ecc..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brandOrange outline-none resize-y"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                    <!-- Firma Conducente -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-extrabold uppercase text-slate-800">Firma Conducente</span>
+                            <button type="button" onclick="clearSignature('conducente')" class="text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Cancella firma
+                            </button>
+                        </div>
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl overflow-hidden bg-white shadow-inner">
+                            <canvas id="canvas-conducente" class="signature-canvas w-full h-44 block"></canvas>
+                        </div>
+                        <p class="text-[11px] text-slate-400 text-center">Firma con il dito o mouse nel riquadro</p>
+                    </div>
+
+                    <!-- Firma Destinatario -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-extrabold uppercase text-slate-800">Firma Destinatario</span>
+                            <button type="button" onclick="clearSignature('destinatario')" class="text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Cancella firma
+                            </button>
+                        </div>
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl overflow-hidden bg-white shadow-inner">
+                            <canvas id="canvas-destinatario" class="signature-canvas w-full h-44 block"></canvas>
+                        </div>
+                        <p class="text-[11px] text-slate-400 text-center">Firma con il dito o mouse nel riquadro</p>
+                    </div>
+                </div>
+
+                <!-- Esporta / Importa bozza JSON -->
+                <div class="border-t border-slate-200 pt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs text-slate-500">Salva una copia di backup della bozza o ricaricane una precedente.</div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="exportDraftJSON()" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                            <i data-lucide="download" class="w-4 h-4 text-brandOrange"></i> Esporta JSON
+                        </button>
+                        <label class="cursor-pointer flex items-center gap-1.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" onchange="importDraftJSON(event)">
+                            <i data-lucide="upload" class="w-4 h-4 text-brandOrange"></i> Importa JSON
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 4: ANTEPRIMA STAMPA A4 -->
+        <section id="tab-panel-preview" class="space-y-4 scroll-mt-32">
+            <!-- Barra controlli anteprima (nascosta in stampa) -->
+            <div class="no-print bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input id="toggle-only-selected" type="checkbox" onchange="renderA4Preview()" class="w-4 h-4 accent-brandOrange rounded">
+                    <span class="text-xs sm:text-sm font-bold text-slate-800">Solo beni con quantità &gt; 0</span>
+                </label>
+                <div class="flex items-center gap-2">
+                    <button onclick="switchTab('dati')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition">Torna in cima</button>
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center gap-2 transition">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Stampa / Salva PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Foglio A4 -->
+            <div class="flex justify-center overflow-x-auto">
+                <div id="a4-sheet" class="bg-white text-black w-full max-w-[210mm] p-[4mm] shadow-xl border border-slate-300 box-border">
+                    <!-- Popolato da JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer mobile fisso -->
+    <div class="no-print fixed bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex items-center justify-between gap-3 sm:hidden">
+        <div class="min-w-0">
+            <div class="text-[10px] text-slate-500 font-semibold uppercase">Totale rullino</div>
+            <div id="mobile-summary" class="text-xs font-extrabold text-slate-900 truncate">0 righe • 0 pz</div>
+        </div>
+        <button onclick="switchTab('preview')" class="bg-brandOrange text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5 shrink-0">
+            <i data-lucide="printer" class="w-4 h-4"></i> Stampa A4
+        </button>
+    </div>
+
+    <script>
+        // --- 1. LOGO UFFICIALE SVG (#FF3B00 su bianco) ---
+        function getOfficialLogoSVG(variant = 'vertical', width = 120) {
+            if (variant === 'a4-large-mark') {
+                return `
+                <div style="display:inline-flex; align-items:center; gap:7px; background:#ffffff;">
+                    <div class="a4-logo-mark" style="width:44px; height:78px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 104" width="44" height="78" aria-hidden="true" style="display:block; width:44px; height:78px;">
+                            <g fill="none" stroke="#FF3B00" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="98" x2="12" y2="18"/>
+                                <line x1="12" y1="18" x2="46" y2="6"/>
+                                <polyline points="12,18 46,48 12,68"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div style="display:flex; flex-direction:column; justify-content:center; line-height:1; font-family:'Inter', Arial, sans-serif; color:#FF3B00; transform: translateY(10px);">
+                        <div style="font-weight:800; font-size:15px; letter-spacing:0.3px; white-space:nowrap;">
+                            SERVIZIO<span style="font-size:7px; font-weight:700; margin-left:1.5px;">srl</span>
+                        </div>
+                        <div style="font-weight:800; font-size:15px; letter-spacing:0.3px; margin-top:2px; white-space:nowrap;">
+                            PONTEGGI
+                        </div>
+                    </div>
+                </div>`;
+            }
+            if (variant === 'horizontal') {
+                return `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 96" width="${width}" height="auto" aria-label="SERVIZIO srl PONTEGGI">
+                    <rect width="245" height="96" fill="#ffffff"/>
+                    <g fill="none" stroke="#FF3B00" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="90" x2="22" y2="18"/>
+                        <line x1="22" y1="18" x2="54" y2="6"/>
+                        <polyline points="22,18 54,44 22,62"/>
+                    </g>
+                    <g transform="translate(0, 14)">
+                        <text x="72" y="46" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="25" fill="#FF3B00" letter-spacing="0.4">SERVIZIO</text>
+                        <text x="193" y="46" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="11.5" fill="#FF3B00">srl</text>
+                        <text x="72" y="71" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="25" fill="#FF3B00" letter-spacing="0.4">PONTEGGI</text>
+                    </g>
+                </svg>`;
+            }
+            return `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 225" width="${width}" height="auto" aria-label="SERVIZIO srl PONTEGGI">
+                <rect width="180" height="225" fill="#ffffff"/>
+                <g fill="none" stroke="#FF3B00" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="60" y1="134" x2="60" y2="28"/>
+                    <line x1="60" y1="28" x2="112" y2="8"/>
+                    <polyline points="60,28 112,72 60,96"/>
+                </g>
+                <text x="90" y="176" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="28" fill="#FF3B00" letter-spacing="0.4">
+                    SERVIZIO<tspan font-size="12" font-weight="700" dx="2">srl</tspan>
+                </text>
+                <text x="90" y="206" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="28" fill="#FF3B00" letter-spacing="0.4">PONTEGGI</text>
+            </svg>`;
+        }
+
+        // --- 2. I 101 BENI PREDEFINITI ---
+        const DEFAULT_ITEMS = [
+            "BARRE FILETTATE",
+            "BARRA FILETTATA M14 + BULLONI",
+            "BARRA FILETTATA M12 + BULLONI",
+            "BASETTA REG CM.100",
+            "BASETTA REG CM.75",
+            "BASETTA REG CM.50",
+            "BASETTA REG CM.35",
+            "BASETTA SEMPLICE - FISSA",
+            "BASETTA PIEGHEVOLE",
+            "BOTOLA 1,80X0,50 CARPED",
+            "CANCELLETTO CARPED",
+            "COPRI GIUNTI",
+            "CONTENITORE PER N. 46 TAVOLE",
+            "CONTENITORE 36 TELAI C. - 1M",
+            "CONTENITORE 36 TELAI C. - 2M",
+            "CONTENITORE DA 200 ZINC. PZ",
+            "CORRENTE A31 ZINC - 180",
+            "CORRENTE A31 ZINC-150",
+            "CORRENTE A31 ZINC - 105",
+            "DIAGONALI A31-180",
+            "DIAGONALI A31-150",
+            "DIAGONALI A31-105",
+            "FERMAPIEDI 180 A31",
+            "FERMAPIEDI 150 A31",
+            "FERMAPIEDE 105 A A31",
+            "GIUNTO 4 BULLONI",
+            "GIUNTO GIREVOLE",
+            "GIUNNTO (A \"T\") PZ",
+            "LEGATURE PRONTE DA 0,50",
+            "LEGATURE PRONTE DA 0,30",
+            "MENSOLA DA 105",
+            "PUNTONE PER MENSOLA DA 105",
+            "MENSOLA DA 55 CM",
+            "PUNTONE PER MENSOLA DA 55",
+            "MEZZO TELAIO DA 1m A31",
+            "PARASASSO DA MT 2,00",
+            "PIASTRA AL MURO PER TRALICCI - LAYHER",
+            "PIASTRA AL MURO - 0,50 DEDALO",
+            "PIASTRA AL MURO - 0,20 DALMINE",
+            "RETE ANTICADUTA PER TETTI",
+            "RETE ANTICADUTA PER CALCINACCI",
+            "RETE ROSSA",
+            "RESINA + BECCUCCIO",
+            "PISTOLA PER RESINA",
+            "SCALA ZINC",
+            "SPINA VERME",
+            "SPINOTTO",
+            "STOP NORMALI",
+            "STOP PER RESINA - CAPPOTTO",
+            "TACCHI IN LEGNO",
+            "TACCHI GIALLI",
+            "TAVOLA ZINC 50X180 CARPED A31",
+            "TAVOLA ZINC 50X150 CRAPED A31",
+            "TAVOLA ZINC 50X105 CARPED A31",
+            "TAVOLA ZINC 50X75 CARPED A31",
+            "TAVOLA 1,80 X 0,20 CARPED A31",
+            "TAVOLA 1,50 X 0,20 CARPED A31",
+            "TAVOLE IN LEGNO DA 4,00",
+            "TAVOLE IN LEGNO DA 3,00",
+            "TAVOLE IN LEGNO DA 2,00",
+            "TAVOLE IN LEGNO DA 1,50",
+            "TAVOLE IN LEGNO DA 1,30",
+            "TAVOLE IN LEGNO DA 1,00",
+            "TELO PONTEGGIO DA",
+            "TELAI CARPED A31 ZINC",
+            "TELAIO INF P. STRETTA A31",
+            "TELAIO SUP. P. STRETTA A31",
+            "TELAIO PART. LARGA MT 1,50 A31",
+            "TERMINALE A31 MT.1",
+            "TERMINALE A31 MT.2",
+            "TIRANTE ZINC. PER CONTENITORI DA 2,0m - PZ",
+            "TRAVE CARRAIA 5,40 A",
+            "TRAVE CARRAIA 3,60 A",
+            "TRAVERSE DA 105 (TUBI PRONTI)",
+            "TRIANGOLI IN LEGNO",
+            "TRIANGOLO PREFABBRICATO",
+            "TRALICCIO IN ACC LW45-425 - LAYHER",
+            "TRALICCIO IN ACC LW45-325-LAYHER",
+            "TRALICCIO IN ACC LW45-225-LAYHER",
+            "TUBO ZINC DA 6,00",
+            "TUBO ZINC DA 5,40",
+            "TUBO ZINC DA 5.00",
+            "TUBO ZINC DA 4,50",
+            "TUBO ZINC DA 4,00",
+            "TUBO ZINC DA 3,60",
+            "TUBO ZINC DA 3,00",
+            "TUBO ZINC DA 2,70",
+            "TUBO ZINC DA 2,50",
+            "TUBO ZINC DA 2,20",
+            "TUBO ZINC DA 2,00",
+            "TUBO ZINC DA 1,80",
+            "TUBO ZINC DA 1.50",
+            "TUBO ZINC DA 1,20",
+            "TUBO ZINC DA 1,00",
+            "TUBO ZINC DA 0,90",
+            "TUBO ZINC DA 0,80",
+            "TUBO ZINC DA 0,70",
+            "TUBO ZINC DA 0,60",
+            "TUBO ZINC DA 0,50",
+            "TUBO ZINC DA 0,40",
+            "TUBO ZINC DA 0,30"
+        ];
+
+        const STORAGE_KEY = 'ddt_condor_carped_a31_v2';
+        let state = getDefaultState();
+        let currentTab = 'dati';
+        let filterMode = 'all';
+        let searchQuery = '';
+        let confirmCallback = null;
+
+        function getTodayTime() {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return {
+                date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+                time: `${pad(now.getHours())}:${pad(now.getMinutes())}`
+            };
+        }
+
+        function getDefaultState() {
+            const dt = getTodayTime();
+            return {
+                mittente: {
+                    nome: 'SERVIZIO PONTEGGI S.R.L.',
+                    indirizzo: 'Via Pietro Wuhrer, 41 - 00133 ROMA',
+                    piva: '15139501009',
+                    tel: '06/64834362'
+                },
+                customLogo: '',
+                numero: '',
+                data: dt.date,
+                ora: dt.time,
+                destinatario: '',
+                luogoDest: '',
+                luogoProv: 'Via Pietro Wuhrer, 41 - 00133 ROMA',
+                trasportoCura: 'Mittente',
+                causale: 'Conto lavoro / Noleggio',
+                targaConducente: '',
+                note: '',
+                items: DEFAULT_ITEMS.map((name, i) => ({
+                    id: `std-${i}`,
+                    name,
+                    qty: 0,
+                    custom: false
+                })),
+                sigConducente: '',
+                sigDestinatario: ''
+            };
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Errore salvataggio localStorage:', e);
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.items)) {
+                    const def = getDefaultState();
+                    state = {
+                        ...def,
+                        ...parsed,
+                        mittente: { ...def.mittente, ...(parsed.mittente || {}) }
+                    };
+                }
+            } catch (e) {
+                console.warn('Errore caricamento bozza:', e);
+            }
+        }
+
+        // --- 3. GESTIONE LOGO AZIENDALE ---
+        function renderLogos() {
+            const headerBox = document.getElementById('header-logo-container');
+            const settingsPreview = document.getElementById('settings-logo-preview');
+
+            if (state.customLogo) {
+                headerBox.innerHTML = `<img src="${state.customLogo}" alt="Logo Aziendale" class="h-10 sm:h-11 w-auto max-w-[155px] object-contain">`;
+                settingsPreview.innerHTML = `<img src="${state.customLogo}" alt="Anteprima Logo" class="max-h-20 w-auto object-contain">`;
+            } else {
+                headerBox.innerHTML = getOfficialLogoSVG('horizontal', 145);
+                settingsPreview.innerHTML = getOfficialLogoSVG('vertical', 84);
+            }
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                state.customLogo = e.target.result;
+                saveState();
+                renderLogos();
+                renderA4Preview();
+                showToast('Logo personalizzato caricato e salvato');
+            };
+            reader.onerror = () => showToast('Errore lettura file immagine', 'error');
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function resetDefaultLogo() {
+            state.customLogo = '';
+            saveState();
+            renderLogos();
+            renderA4Preview();
+            showToast('Ripristinato logo SVG ufficiale');
+        }
+
+        // --- 4. NOTIFICHE & MODALE CONFERMA ---
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const style = type === 'success'
+                ? 'bg-slate-900 border-brandOrange text-white'
+                : 'bg-red-600 border-red-200 text-white';
+            el.className = `${style} border-l-4 px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 opacity-0 translate-y-2 pointer-events-auto`;
+            el.textContent = msg;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 2400);
+        }
+
+        function openConfirm(title, message, onOk) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onOk;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        document.getElementById('confirm-cancel').addEventListener('click', () => {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        });
+
+        document.getElementById('confirm-ok').addEventListener('click', () => {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            if (typeof confirmCallback === 'function') confirmCallback();
+            confirmCallback = null;
+        });
+
+        // --- 5. NAVIGAZIONE RAPIDA (PAGINA UNICA) ---
+        function switchTab(tabName) {
+            currentTab = tabName;
+            if (tabName === 'preview') {
+                renderA4Preview();
+            }
+            const panel = document.getElementById(`tab-panel-${tabName}`);
+            if (panel) {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // --- 6. BINDING CAMPI ---
+        const bindings = [
+            ['mittente-nome', () => state.mittente.nome, v => state.mittente.nome = v],
+            ['mittente-indirizzo', () => state.mittente.indirizzo, v => state.mittente.indirizzo = v],
+            ['mittente-piva', () => state.mittente.piva, v => state.mittente.piva = v],
+            ['mittente-tel', () => state.mittente.tel, v => state.mittente.tel = v],
+            ['ddt-numero', () => state.numero, v => state.numero = v],
+            ['ddt-data', () => state.data, v => state.data = v],
+            ['ddt-ora', () => state.ora, v => state.ora = v],
+            ['ddt-destinatario', () => state.destinatario, v => state.destinatario = v],
+            ['ddt-luogo-dest', () => state.luogoDest, v => state.luogoDest = v],
+            ['ddt-luogo-prov', () => state.luogoProv, v => state.luogoProv = v],
+            ['ddt-cura', () => state.trasportoCura, v => state.trasportoCura = v],
+            ['ddt-causale', () => state.causale, v => state.causale = v],
+            ['ddt-targa-conducente', () => state.targaConducente, v => state.targaConducente = v],
+            ['ddt-note', () => state.note, v => state.note = v]
+        ];
+
+        function syncInputsFromState() {
+            bindings.forEach(([id, getter]) => {
+                const el = document.getElementById(id);
+                if (el) el.value = getter() || '';
+            });
+        }
+
+        function bindInputListeners() {
+            bindings.forEach(([id, , setter]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+                el.addEventListener(evt, e => {
+                    setter(e.target.value);
+                    saveState();
+                    renderA4Preview();
+                });
+            });
+        }
+
+        // --- 7. RULLINO BENI ---
+        function updateStats() {
+            let rows = 0;
+            let pieces = 0;
+            state.items.forEach(item => {
+                const q = parseInt(item.qty, 10) || 0;
+                if (q > 0) {
+                    rows++;
+                    pieces += q;
+                }
+            });
+            document.getElementById('rullino-stats').textContent = `${rows} righe • ${pieces} pz`;
+            document.getElementById('tab-badge-qty').textContent = pieces;
+            document.getElementById('mobile-summary').textContent = `${rows} righe • ${pieces} pz`;
+            renderA4Preview();
+        }
+
+        function renderRoller() {
+            const container = document.getElementById('items-roller');
+            const q = searchQuery.trim().toLowerCase();
+
+            const list = state.items.filter(item => {
+                const matchText = !q || item.name.toLowerCase().includes(q);
+                const matchQty = filterMode === 'all' || (parseInt(item.qty, 10) || 0) > 0;
+                return matchText && matchQty;
+            });
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-slate-500 text-sm font-medium">Nessun bene trovato.</div>`;
+                updateStats();
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                const qty = parseInt(item.qty, 10) || 0;
+                const rowBg = qty > 0 ? 'bg-brandOrangeLight' : 'bg-white hover:bg-slate-50';
+                const inputStyle = qty > 0
+                    ? 'border-brandOrange text-brandOrange bg-white'
+                    : 'border-slate-300 text-slate-600 bg-slate-50';
+
+                return `
+                    <div class="flex items-center justify-between gap-2.5 px-3 sm:px-4 py-2.5 transition-colors ${rowBg}">
+                        <div class="min-w-0 flex-1 flex items-center gap-2">
+                            ${qty > 0 ? '<span class="w-2 h-2 rounded-full bg-brandOrange shrink-0"></span>' : ''}
+                            <input type="text" value="${escapeHtml(item.name)}" onchange="setItemName('${item.id}', this.value)" onfocus="this.select()" class="w-full min-w-0 text-xs sm:text-sm font-bold text-slate-800 bg-white/80 border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brandOrange focus:ring-2 focus:ring-brandOrange/20 rounded-lg px-2 py-1.5 leading-tight outline-none transition" title="Tocca per modificare la descrizione">
+                            <button type="button" onclick="removeItem('${item.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-red-50 text-slate-400 hover:text-red-600 flex items-center justify-center shrink-0 transition" title="Elimina questa voce">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="adjustQty('${item.id}', -1)" class="w-10 h-10 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-900 font-extrabold text-xl flex items-center justify-center select-none transition">−</button>
+                            <input type="number" min="0" inputmode="numeric" value="${qty}" onchange="setQty('${item.id}', this.value)" onfocus="this.select()" class="w-14 h-10 rounded-xl border-2 text-center font-extrabold text-sm outline-none focus:ring-2 focus:ring-brandOrange ${inputStyle}">
+                            <button type="button" onclick="adjustQty('${item.id}', 1)" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-extrabold text-xl flex items-center justify-center select-none transition">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+            updateStats();
+        }
+
+        function adjustQty(id, delta) {
+            const item = state.items.find(i => i.id === id);
+            if (!item) return;
+            item.qty = Math.max(0, (parseInt(item.qty, 10) || 0) + delta);
+            saveState();
+            renderRoller();
+        }
+
+        function setQty(id, val) {
+            const item = state.items.find(i => i.id === id);
+            if (!item) return;
+            const n = parseInt(val, 10);
+            item.qty = isNaN(n) || n < 0 ? 0 : n;
+            saveState();
+            renderRoller();
+        }
+
+        function setItemName(id, val) {
+            const item = state.items.find(i => i.id === id);
+            if (!item) return;
+            const cleaned = val.trim();
+            if (!cleaned) {
+                renderRoller();
+                return;
+            }
+            item.name = cleaned.toUpperCase();
+            saveState();
+            renderA4Preview();
+            showToast('Descrizione aggiornata');
+        }
+
+        function setFilter(mode) {
+            filterMode = mode;
+            const bAll = document.getElementById('filter-btn-all');
+            const bSel = document.getElementById('filter-btn-selected');
+            if (mode === 'all') {
+                bAll.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition';
+                bSel.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition';
+            } else {
+                bSel.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold bg-brandOrange text-white shadow-sm transition';
+                bAll.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition';
+            }
+            renderRoller();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            searchQuery = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderRoller();
+            input.focus();
+        }
+
+        function addCustomItem() {
+            const input = document.getElementById('custom-item-name');
+            const name = input.value.trim().toUpperCase();
+            if (!name) {
+                showToast('Scrivi il nome del bene extra', 'error');
+                input.focus();
+                return;
+            }
+            state.items.push({
+                id: `custom-${Date.now()}`,
+                name,
+                qty: 1,
+                custom: true
+            });
+            input.value = '';
+            saveState();
+            renderRoller();
+            showToast(`Voce aggiunta: ${name}`);
+        }
+
+        function removeCustomItem(id) {
+            removeItem(id);
+        }
+
+        function removeItem(id) {
+            state.items = state.items.filter(i => i.id !== id);
+            saveState();
+            renderRoller();
+            showToast('Voce eliminata');
+        }
+
+        function askResetQuantities() {
+            openConfirm('Azzera quantità', 'Riportare a 0 tutte le quantità nel rullino?', () => {
+                state.items.forEach(i => i.qty = 0);
+                saveState();
+                renderRoller();
+                showToast('Quantità azzerate');
+            });
+        }
+
+        function askResetAll() {
+            openConfirm('Nuovo DDT / Azzera tutto', 'Cancellare tutti i dati, le quantità e le firme per iniziare un nuovo DDT? (I dati aziendali e il logo resteranno salvati.)', () => {
+                const keptMittente = { ...state.mittente };
+                const keptLogo = state.customLogo;
+                state = getDefaultState();
+                state.mittente = keptMittente;
+                state.customLogo = keptLogo;
+                saveState();
+                syncInputsFromState();
+                clearSignature('conducente', false);
+                clearSignature('destinatario', false);
+                renderRoller();
+                renderA4Preview();
+                showToast('Nuovo DDT pronto');
+            });
+        }
+
+        // --- 8. ESPORTA / IMPORTA BOZZA JSON ---
+        function exportDraftJSON() {
+            try {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+                const a = document.createElement('a');
+                const safeNum = (state.numero || 'bozza').replace(/[^a-zA-Z0-9_-]/g, '_');
+                a.setAttribute('href', dataStr);
+                a.setAttribute('download', `DDT_Condor_${safeNum}.json`);
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast('Bozza esportata in JSON');
+            } catch (e) {
+                showToast('Errore durante l\'esportazione', 'error');
+            }
+        }
+
+        function importDraftJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || !Array.isArray(parsed.items)) {
+                        showToast('File JSON non valido', 'error');
+                        return;
+                    }
+                    const def = getDefaultState();
+                    state = {
+                        ...def,
+                        ...parsed,
+                        mittente: { ...def.mittente, ...(parsed.mittente || {}) }
+                    };
+                    saveState();
+                    syncInputsFromState();
+                    renderLogos();
+                    renderRoller();
+                    if (sigControllers.conducente) sigControllers.conducente.resize();
+                    if (sigControllers.destinatario) sigControllers.destinatario.resize();
+                    renderA4Preview();
+                    showToast('Bozza JSON importata con successo');
+                } catch (err) {
+                    showToast('Impossibile leggere il file JSON', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // --- 9. FIRME DIGITALI (CANVAS TOUCH/MOUSE) ---
+        const sigControllers = {};
+
+        function setupCanvas(key, canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
+
+            function resize() {
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                const rect = canvas.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+
+                const saved = key === 'conducente' ? state.sigConducente : state.sigDestinatario;
+                canvas.width = rect.width * ratio;
+                canvas.height = rect.height * ratio;
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                ctx.lineWidth = 2.4;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = '#0f172a';
+
+                if (saved) {
+                    const img = new Image();
+                    img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+                    img.src = saved;
+                }
+            }
+
+            function getPoint(e) {
+                const rect = canvas.getBoundingClientRect();
+                const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                const cy = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: cx - rect.left, y: cy - rect.top };
+            }
+
+            function start(e) {
+                e.preventDefault();
+                drawing = true;
+                const p = getPoint(e);
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+            }
+
+            function move(e) {
+                if (!drawing) return;
+                e.preventDefault();
+                const p = getPoint(e);
+                ctx.lineTo(p.x, p.y);
+                ctx.stroke();
+            }
+
+            function end(e) {
+                if (!drawing) return;
+                e.preventDefault();
+                drawing = false;
+                const dataUrl = canvas.toDataURL('image/png');
+                if (key === 'conducente') state.sigConducente = dataUrl;
+                else state.sigDestinatario = dataUrl;
+                saveState();
+                renderA4Preview();
+            }
+
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            window.addEventListener('mouseup', end);
+
+            canvas.addEventListener('touchstart', start, { passive: false });
+            canvas.addEventListener('touchmove', move, { passive: false });
+            window.addEventListener('touchend', end, { passive: false });
+
+            sigControllers[key] = {
+                resize,
+                clear: () => {
+                    const rect = canvas.getBoundingClientRect();
+                    ctx.clearRect(0, 0, rect.width, rect.height);
+                }
+            };
+            resize();
+        }
+
+        function clearSignature(key, notify = true) {
+            if (sigControllers[key]) sigControllers[key].clear();
+            if (key === 'conducente') state.sigConducente = '';
+            else state.sigDestinatario = '';
+            saveState();
+            renderA4Preview();
+            if (notify) showToast(`Firma ${key} cancellata`);
+        }
+
+        // --- 10. ANTEPRIMA E STAMPA A4 ---
+        function formatDateIT(iso) {
+            if (!iso) return '';
+            const p = iso.split('-');
+            return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderA4Preview() {
+            const sheet = document.getElementById('a4-sheet');
+            const onlySelected = document.getElementById('toggle-only-selected').checked;
+
+            let col1 = [], col2 = [], col3 = [], maxRows = 1;
+
+            if (onlySelected) {
+                const selected = state.items.filter(i => (parseInt(i.qty, 10) || 0) > 0);
+                const chunk = Math.ceil(selected.length / 3) || 1;
+                col1 = selected.slice(0, chunk);
+                col2 = selected.slice(chunk, chunk * 2);
+                col3 = selected.slice(chunk * 2);
+                maxRows = Math.max(col1.length, col2.length, col3.length, 1);
+            } else {
+                col1 = state.items.slice(0, 39);
+                col2 = state.items.slice(39, 78);
+                col3 = state.items.slice(78);
+                maxRows = Math.max(col1.length, col2.length, col3.length, 1);
+            }
+
+            const totalPieces = state.items.reduce((acc, i) => acc + (parseInt(i.qty, 10) || 0), 0);
+
+            let rowsHtml = '';
+            if (onlySelected && totalPieces === 0) {
+                rowsHtml = `<tr><td colspan="6" style="text-align:center; padding:10px; font-size:9px; font-style:italic; border:0.5pt solid #333;">Nessun bene selezionato (quantità &gt; 0).</td></tr>`;
+            } else {
+                for (let r = 0; r < maxRows; r++) {
+                    const a = col1[r];
+                    const b = col2[r];
+                    const c = col3[r];
+                    const qa = a && parseInt(a.qty, 10) > 0 ? a.qty : '';
+                    const qb = b && parseInt(b.qty, 10) > 0 ? b.qty : '';
+                    const qc = c && parseInt(c.qty, 10) > 0 ? c.qty : '';
+
+                    rowsHtml += `
+                        <tr>
+                            <td class="qty-cell" style="width:5.5%; text-align:center; font-size:6.5px; font-weight:700; padding:1px 2px; border:0.5pt solid #333; line-height:1.1;">${qa}</td>
+                            <td class="desc-cell" style="width:27.8%; font-size:6px; padding:1px 2.5px; border:0.5pt solid #333; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${a ? escapeHtml(a.name) : ''}</td>
+                            <td class="qty-cell" style="width:5.5%; text-align:center; font-size:6.5px; font-weight:700; padding:1px 2px; border:0.5pt solid #333; line-height:1.1;">${qb}</td>
+                            <td class="desc-cell" style="width:27.8%; font-size:6px; padding:1px 2.5px; border:0.5pt solid #333; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${b ? escapeHtml(b.name) : ''}</td>
+                            <td class="qty-cell" style="width:5.5%; text-align:center; font-size:6.5px; font-weight:700; padding:1px 2px; border:0.5pt solid #333; line-height:1.1;">${qc}</td>
+                            <td class="desc-cell" style="width:27.9%; font-size:6px; padding:1px 2.5px; border:0.5pt solid #333; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c ? escapeHtml(c.name) : ''}</td>
+                        </tr>
+                    `;
+                }
+            }
+
+            const a4LogoHtml = state.customLogo
+                ? `<img src="${state.customLogo}" alt="Logo" style="max-height:64px; max-width:165px; object-fit:contain;">`
+                : getOfficialLogoSVG('a4-large-mark');
+
+            sheet.innerHTML = `
+                <div style="font-family: 'Inter', Arial, sans-serif; color:#000;">
+                    <!-- INTESTAZIONE A4 CON LOGO UFFICIALE ARANCIONE -->
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5pt solid #FF3B00; padding-bottom:3px; margin-bottom:3px; gap:8px;">
+                        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                            ${a4LogoHtml}
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:13px; font-weight:800; color:#0f172a; line-height:1.1;">DOCUMENTO DI TRASPORTO</div>
+                            <div style="font-size:6.5px; color:#334155; margin-top:1px;">DPR 472 DEL 14-08-1996 - DPR 696 DEL 21-12-1996</div>
+                            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:2px; font-size:8px;">
+                                <div><strong>N.</strong> ${escapeHtml(state.numero) || '_______'}</div>
+                                <div><strong>DATA:</strong> ${formatDateIT(state.data) || '___/___/____'}</div>
+                                <div><strong>ORA:</strong> ${escapeHtml(state.ora) || '___:___'}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIQUADRI DESTINATARIO / LUOGHI -->
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:3px; margin-bottom:3px;">
+                        <div style="border:0.5pt solid #333; padding:2.5px 4px; min-height:24px;">
+                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">DESTINATARIO:</div>
+                            <div style="font-size:8px; font-weight:600; white-space:pre-wrap; line-height:1.15;">${escapeHtml(state.destinatario)}</div>
+                        </div>
+                        <div style="border:0.5pt solid #333; padding:2.5px 4px; min-height:24px;">
+                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">LUOGO DESTINAZIONE:</div>
+                            <div style="font-size:8px; font-weight:600; line-height:1.15;">${escapeHtml(state.luogoDest)}</div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1.3fr 0.8fr 1fr; gap:3px; margin-bottom:3px;">
+                        <div style="border:0.5pt solid #333; padding:2px 4px;">
+                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">LUOGO PROVENIENZA:</div>
+                            <div style="font-size:7.5px;">${escapeHtml(state.luogoProv)}</div>
+                        </div>
+                        <div style="border:0.5pt solid #333; padding:2px 4px;">
+                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">TRASPORTO A CURA DI:</div>
+                            <div style="font-size:7.5px; font-weight:700;">${escapeHtml(state.trasportoCura)}</div>
+                        </div>
+                        <div style="border:0.5pt solid #333; padding:2px 4px;">
+                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">CAUSALE DI TRASPORTO:</div>
+                            <div style="font-size:7.5px; font-weight:700;">${escapeHtml(state.causale)}</div>
+                        </div>
+                    </div>
+
+                    <!-- TABELLA 3 COLONNE ULTRA-COMPATTA -->
+                    <table class="print-table-3col" style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:3px;">
+                        <thead>
+                            <tr style="background:#f1f5f9;">
+                                <th style="width:5.5%; font-size:6px; font-weight:800; padding:1.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
+                                <th style="width:27.8%; font-size:6px; font-weight:800; padding:1.5px 2.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
+                                <th style="width:5.5%; font-size:6px; font-weight:800; padding:1.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
+                                <th style="width:27.8%; font-size:6px; font-weight:800; padding:1.5px 2.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
+                                <th style="width:5.5%; font-size:6px; font-weight:800; padding:1.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
+                                <th style="width:27.9%; font-size:6px; font-weight:800; padding:1.5px 2.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+
+                    <div style="display:flex; justify-content:space-between; font-size:7px; margin-bottom:3px;">
+                        <div><strong>TARGA MEZZI / CONDUCENTE:</strong> ${escapeHtml(state.targaConducente)}</div>
+                        <div><strong>TOTALE PEZZI:</strong> ${totalPieces}</div>
+                    </div>
+
+                    ${state.note ? `
+                        <div style="border:0.5pt solid #333; padding:2px 4px; margin-bottom:3px; font-size:7px;">
+                            <strong>NOTE:</strong> ${escapeHtml(state.note)}
+                        </div>
+                    ` : ''}
+
+                    <!-- PIEDE: DATI AZIENDALI + FIRME -->
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:3px;">
+                        <div style="border:0.5pt solid #333; padding:3px 4px; font-size:6.5px; line-height:1.2;">
+                            <div style="font-weight:800; color:#FF3B00;">${escapeHtml(state.mittente.nome)}</div>
+                            <div>${escapeHtml(state.mittente.indirizzo)}</div>
+                            <div>P.IVA ${escapeHtml(state.mittente.piva)}</div>
+                            <div>Tel. ${escapeHtml(state.mittente.tel)}</div>
+                        </div>
+                        <div style="border:0.5pt solid #333; padding:2.5px 4px; height:48px; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div style="font-size:6px; font-weight:800;">FIRMA CONDUCENTE</div>
+                            <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                ${state.sigConducente ? `<img src="${state.sigConducente}" alt="Firma Conducente" style="max-height:32px; max-width:100%; object-fit:contain;">` : ''}
+                            </div>
+                        </div>
+                        <div style="border:0.5pt solid #333; padding:2.5px 4px; height:48px; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div style="font-size:6px; font-weight:800;">FIRMA DESTINATARIO</div>
+                            <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                ${state.sigDestinatario ? `<img src="${state.sigDestinatario}" alt="Firma Destinatario" style="max-height:32px; max-width:100%; object-fit:contain;">` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 11. INIZIALIZZAZIONE ---
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            syncInputsFromState();
+            bindInputListeners();
+            renderLogos();
+            renderRoller();
+
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            searchInput.addEventListener('input', e => {
+                searchQuery = e.target.value;
+                clearBtn.classList.toggle('hidden', !searchQuery);
+                renderRoller();
+            });
+
+            document.getElementById('custom-item-name').addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addCustomItem();
+                }
+            });
+
+            setupCanvas('conducente', 'canvas-conducente');
+            setupCanvas('destinatario', 'canvas-destinatario');
+
+            window.addEventListener('resize', () => {
+                if (sigControllers.conducente) sigControllers.conducente.resize();
+                if (sigControllers.destinatario) sigControllers.destinatario.resize();
+            });
+
+            renderA4Preview();
+
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
 </body>
 </html>
