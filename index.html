@@ -165,23 +165,21 @@
             }
             .print-table-3col th {
                 font-size: 6px !important;
-                padding: 1px 1px !important;
-            }
-            .print-table-3col td.qty-cell {
-                font-size: 6.8px !important;
-                font-weight: 700 !important;
-            }
-            .print-table-3col td.desc-cell {
-                font-size: 5px !important;
-                letter-spacing: -0.2px !important;
+        /* STAMPA A4 A PAGINA PIENA (SENZA 2a PAGINA VUOTA E SENZA SCRITTE SAFARI) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
             }
             html, body {
                 background: #ffffff !important;
                 color: #000000 !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                width: 100% !important;
-                height: auto !important;
+                width: 210mm !important;
+                height: 296mm !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -201,6 +199,7 @@
                 max-width: none !important;
                 width: 100% !important;
                 flex: none !important;
+                min-height: 0 !important;
             }
             #tab-panel-preview {
                 display: block !important;
@@ -213,14 +212,15 @@
                 display: block !important;
             }
             #a4-sheet {
-                width: 100% !important;
+                width: 210mm !important;
                 max-width: none !important;
-                height: auto !important;
+                height: 296mm !important;
                 min-height: 0 !important;
                 margin: 0 !important;
-                padding: 1mm !important;
+                padding: 5mm 4mm 4mm 4mm !important;
                 box-shadow: none !important;
                 border: none !important;
+                box-sizing: border-box !important;
                 display: block !important;
                 page-break-after: avoid !important;
                 break-after: avoid !important;
@@ -230,8 +230,8 @@
             .a4-inner-flex {
                 display: flex !important;
                 flex-direction: column !important;
-                justify-content: flex-start !important;
-                height: auto !important;
+                justify-content: space-between !important;
+                height: 100% !important;
                 width: 100% !important;
             }
             .print-table-3col {
@@ -241,7 +241,7 @@
                 margin-bottom: 4px !important;
             }
             .print-table-3col tr {
-                height: 13.5px !important;
+                height: 18.5px !important;
             }
             .print-table-3col th,
             .print-table-3col td {
@@ -250,20 +250,20 @@
                 line-height: 1.05 !important;
                 white-space: nowrap !important;
                 overflow: hidden !important;
-                height: 13.5px !important;
+                height: 18.5px !important;
                 vertical-align: middle !important;
             }
             .print-table-3col th {
-                font-size: 5.8px !important;
+                font-size: 6px !important;
                 padding: 1px 1px !important;
             }
             .print-table-3col td.qty-cell {
-                font-size: 6.4px !important;
+                font-size: 6.8px !important;
                 font-weight: 700 !important;
             }
             .print-table-3col td.desc-cell {
-                font-size: 4.8px !important;
-                letter-spacing: -0.25px !important;
+                font-size: 5px !important;
+                letter-spacing: -0.2px !important;
             }
             .a4-logo-mark {
                 width: 48px !important;
