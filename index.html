@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="DDT Servizio Ponteggi">
     <title>DDT Condor / Carped A31 - SERVIZIO PONTEGGI SRL</title>
-       <link rel="apple-touch-icon" href="logo.png.jpg">
-   <link rel="icon" type="image/png" href="logo.png.jpg">
+    <link rel="apple-touch-icon" href="logo.png.jpg">
+    <link rel="icon" type="image/jpeg" href="logo.png.jpg">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -41,7 +39,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Rimuove le frecce dagli input numerici */
         input[type="number"]::-webkit-inner-spin-button,
         input[type="number"]::-webkit-outer-spin-button {
             -webkit-appearance: none;
@@ -51,7 +48,6 @@
             -moz-appearance: textfield;
         }
 
-        /* Scrollbar personalizzata per il rullino */
         .custom-scrollbar::-webkit-scrollbar {
             width: 8px;
         }
@@ -67,14 +63,12 @@
             background: #64748b;
         }
 
-        /* Canvas firme */
         .signature-canvas {
             touch-action: none;
             cursor: crosshair;
             background-color: #ffffff;
         }
 
-        /* Nasconde scrollbar orizzontale sui link rapidi mobile */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -83,17 +77,21 @@
             scrollbar-width: none;
         }
 
-        /* Stili specifici per la stampa A4 su pagina unica */
+        /* STAMPA A4 A PAGINA PIENA (SENZA 2a PAGINA VUOTA) */
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 4mm;
+                margin: 3mm;
             }
-            body {
+            html, body {
                 background: #ffffff !important;
                 color: #000000 !important;
                 margin: 0 !important;
                 padding: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             .no-print {
                 display: none !important;
@@ -102,46 +100,80 @@
                 padding: 0 !important;
                 margin: 0 !important;
                 max-width: none !important;
+                width: 100% !important;
+                flex: none !important;
             }
             #tab-panel-preview {
                 display: block !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                width: 100% !important;
+            }
+            #tab-panel-preview > div {
+                overflow: visible !important;
+                display: block !important;
             }
             #a4-sheet {
                 width: 100% !important;
                 max-width: none !important;
-                min-height: auto !important;
+                height: 289mm !important;
+                max-height: 289mm !important;
                 margin: 0 !important;
-                padding: 0 !important;
+                padding: 1.5mm !important;
                 box-shadow: none !important;
                 border: none !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: flex-start !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            .a4-inner-flex {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: flex-start !important;
+                height: 100% !important;
+                width: 100% !important;
+            }
+            .print-table-3col {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                table-layout: fixed !important;
+                margin-bottom: 6px !important;
+            }
+            .print-table-3col tr {
+                height: 14.5px !important;
             }
             .print-table-3col th,
             .print-table-3col td {
                 border: 0.5pt solid #333333 !important;
-                padding: 1px 2.5px !important;
-                line-height: 1.1 !important;
+                padding: 0.5px 1.5px !important;
+                line-height: 1.05 !important;
                 white-space: nowrap !important;
+                overflow: hidden !important;
+                height: 14.5px !important;
+                vertical-align: middle !important;
             }
             .print-table-3col th {
-                font-size: 6px !important;
+                font-size: 5.8px !important;
+                padding: 1px 1px !important;
             }
             .print-table-3col td.qty-cell {
-                font-size: 6.5px !important;
+                font-size: 6.4px !important;
                 font-weight: 700 !important;
             }
             .print-table-3col td.desc-cell {
-                font-size: 6px !important;
+                font-size: 4.8px !important;
+                letter-spacing: -0.25px !important;
             }
             .a4-logo-mark {
-                width: 44px !important;
-                height: 78px !important;
+                width: 48px !important;
+                height: 82px !important;
                 flex-shrink: 0 !important;
             }
             .a4-logo-mark svg {
-                width: 44px !important;
-                height: 78px !important;
+                width: 48px !important;
+                height: 82px !important;
                 display: block !important;
             }
         }
@@ -149,10 +181,10 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Notifiche Toast (no alert) -->
+    <!-- Notifiche Toast -->
     <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Modale di Conferma personalizzata (no confirm) -->
+    <!-- Modale di Conferma -->
     <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200">
             <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Conferma</h3>
@@ -167,18 +199,14 @@
     <!-- HEADER AZIENDALE -->
     <header class="no-print sticky top-0 z-30 bg-white text-slate-900 shadow-sm border-b-2 border-brandOrange">
         <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <!-- Logo ufficiale SVG / Custom -->
             <div class="flex items-center gap-3 min-w-0">
-                <div id="header-logo-container" class="shrink-0 flex items-center justify-center bg-white rounded-lg p-0.5">
-                    <!-- Popolato da JS -->
-                </div>
+                <div id="header-logo-container" class="shrink-0 flex items-center justify-center bg-white rounded-lg p-0.5"></div>
                 <div class="min-w-0 border-l border-slate-200 pl-3 hidden sm:block">
                     <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate leading-tight">SERVIZIO PONTEGGI S.R.L.</h1>
                     <p class="text-[11px] text-slate-500 font-medium truncate">DDT Modello Condor / Carped A31</p>
                 </div>
             </div>
 
-            <!-- Azioni rapide header -->
             <div class="flex items-center gap-2 shrink-0">
                 <button onclick="askResetAll()" title="Nuovo DDT / Azzera tutto" class="flex items-center gap-1.5 bg-slate-100 hover:bg-red-50 hover:text-red-600 active:scale-95 text-slate-700 font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 transition">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
@@ -191,7 +219,6 @@
             </div>
         </div>
 
-        <!-- NAVIGAZIONE RAPIDA (ANCORE SU PAGINA UNICA) -->
         <div class="bg-slate-50 border-t border-slate-200">
             <nav class="max-w-6xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar" aria-label="Sezioni">
                 <a href="#tab-panel-dati" class="flex-1 min-w-[105px] py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-700 hover:text-brandOrange flex items-center justify-center gap-1.5 whitespace-nowrap transition">
@@ -215,12 +242,11 @@
         </div>
     </header>
 
-    <!-- CONTENUTO PRINCIPALE (TUTTO SU UN'UNICA PAGINA SCORREVOLE) -->
+    <!-- CONTENUTO PRINCIPALE -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 pb-24 space-y-6">
 
         <!-- SEZIONE 1: DATI DDT -->
         <section id="tab-panel-dati" class="no-print space-y-4 scroll-mt-32">
-            <!-- Dati Aziendali Precompilati e Modificabili + Logo Personalizzato -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
                     <h2 class="text-sm font-extrabold uppercase tracking-wider text-brandOrange">Dati Aziendali Mittente</h2>
@@ -228,23 +254,19 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                    <!-- Anteprima e upload logo -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-2.5">
-                        <div id="settings-logo-preview" class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-center min-h-[84px] w-full">
-                            <!-- Popolato da JS -->
-                        </div>
+                        <div id="settings-logo-preview" class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-center min-h-[84px] w-full"></div>
                         <div class="flex flex-wrap justify-center gap-2 w-full">
                             <label class="cursor-pointer flex-1 text-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-2 rounded-lg transition">
                                 <input id="logo-file-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
                                 Carica logo JPG/PNG
                             </label>
-                            <button type="button" onclick="resetDefaultLogo()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg transition" title="Ripristina logo SVG ufficiale">
+                            <button type="button" onclick="resetDefaultLogo()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg transition">
                                 Ripristina SVG
                             </button>
                         </div>
                     </div>
 
-                    <!-- Campi Mittente -->
                     <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="sm:col-span-2">
                             <label for="mittente-nome" class="block text-xs font-bold text-slate-700 mb-1">Ragione Sociale</label>
@@ -266,7 +288,6 @@
                 </div>
             </div>
 
-            <!-- Dati Documento e Trasporto -->
             <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4">
                 <h2 class="text-sm font-extrabold uppercase tracking-wider text-brandOrange border-b border-slate-100 pb-2">Dati Documento e Trasporto</h2>
 
@@ -331,10 +352,9 @@
             </div>
         </section>
 
-        <!-- SEZIONE 2: RULLINO BENI (101 BENI PREDEFINITI) -->
+        <!-- SEZIONE 2: RULLINO BENI -->
         <section id="tab-panel-beni" class="no-print space-y-4 scroll-mt-32">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <!-- Intestazione & Contatori -->
                 <div class="px-4 sm:px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <i data-lucide="boxes" class="w-5 h-5 text-brandOrange"></i>
@@ -346,7 +366,6 @@
                     </div>
                 </div>
 
-                <!-- Ricerca, Filtro e Voce Extra -->
                 <div class="p-3 sm:p-4 bg-slate-50 border-b border-slate-200 space-y-3">
                     <div class="flex flex-col sm:flex-row gap-2.5">
                         <div class="relative flex-1">
@@ -371,16 +390,12 @@
                     </div>
                 </div>
 
-                <!-- Intestazione colonne Rullino -->
                 <div class="flex items-center justify-between gap-2.5 px-3 sm:px-4 py-2 bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                     <span>Descrizione articolo</span>
                     <span class="w-[148px] text-center shrink-0">Quantità</span>
                 </div>
 
-                <!-- Lista scorrevole a rullino -->
-                <div id="items-roller" class="max-h-[55vh] overflow-y-auto custom-scrollbar divide-y divide-slate-200">
-                    <!-- Popolato da JS -->
-                </div>
+                <div id="items-roller" class="max-h-[55vh] overflow-y-auto custom-scrollbar divide-y divide-slate-200"></div>
             </div>
         </section>
 
@@ -393,7 +408,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-                    <!-- Firma Conducente -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-extrabold uppercase text-slate-800">Firma Conducente</span>
@@ -407,7 +421,6 @@
                         <p class="text-[11px] text-slate-400 text-center">Firma con il dito o mouse nel riquadro</p>
                     </div>
 
-                    <!-- Firma Destinatario -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-extrabold uppercase text-slate-800">Firma Destinatario</span>
@@ -422,7 +435,6 @@
                     </div>
                 </div>
 
-                <!-- Esporta / Importa bozza JSON -->
                 <div class="border-t border-slate-200 pt-4 flex flex-wrap items-center justify-between gap-3">
                     <div class="text-xs text-slate-500">Salva una copia di backup della bozza o ricaricane una precedente.</div>
                     <div class="flex flex-wrap gap-2">
@@ -440,7 +452,6 @@
 
         <!-- SEZIONE 4: ANTEPRIMA STAMPA A4 -->
         <section id="tab-panel-preview" class="space-y-4 scroll-mt-32">
-            <!-- Barra controlli anteprima (nascosta in stampa) -->
             <div class="no-print bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
                 <label class="inline-flex items-center gap-2 cursor-pointer select-none">
                     <input id="toggle-only-selected" type="checkbox" onchange="renderA4Preview()" class="w-4 h-4 accent-brandOrange rounded">
@@ -455,11 +466,8 @@
                 </div>
             </div>
 
-            <!-- Foglio A4 -->
             <div class="flex justify-center overflow-x-auto">
-                <div id="a4-sheet" class="bg-white text-black w-full max-w-[210mm] p-[4mm] shadow-xl border border-slate-300 box-border">
-                    <!-- Popolato da JS -->
-                </div>
+                <div id="a4-sheet" class="bg-white text-black w-full max-w-[210mm] min-h-[297mm] p-[3mm] shadow-xl border border-slate-300 box-border flex flex-col justify-start"></div>
             </div>
         </section>
 
@@ -477,13 +485,12 @@
     </div>
 
     <script>
-        // --- 1. LOGO UFFICIALE SVG (#FF3B00 su bianco) ---
         function getOfficialLogoSVG(variant = 'vertical', width = 120) {
             if (variant === 'a4-large-mark') {
                 return `
-                <div style="display:inline-flex; align-items:center; gap:7px; background:#ffffff;">
-                    <div class="a4-logo-mark" style="width:44px; height:78px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 104" width="44" height="78" aria-hidden="true" style="display:block; width:44px; height:78px;">
+                <div style="display:inline-flex; align-items:center; gap:8px; background:#ffffff;">
+                    <div class="a4-logo-mark" style="width:50px; height:86px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 104" width="50" height="86" aria-hidden="true" style="display:block; width:50px; height:86px;">
                             <g fill="none" stroke="#FF3B00" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="12" y1="98" x2="12" y2="18"/>
                                 <line x1="12" y1="18" x2="46" y2="6"/>
@@ -492,10 +499,10 @@
                         </svg>
                     </div>
                     <div style="display:flex; flex-direction:column; justify-content:center; line-height:1; font-family:'Inter', Arial, sans-serif; color:#FF3B00; transform: translateY(10px);">
-                        <div style="font-weight:800; font-size:15px; letter-spacing:0.3px; white-space:nowrap;">
-                            SERVIZIO<span style="font-size:7px; font-weight:700; margin-left:1.5px;">srl</span>
+                        <div style="font-weight:800; font-size:17px; letter-spacing:0.3px; white-space:nowrap;">
+                            SERVIZIO<span style="font-size:8px; font-weight:700; margin-left:1.5px;">srl</span>
                         </div>
-                        <div style="font-weight:800; font-size:15px; letter-spacing:0.3px; margin-top:2px; white-space:nowrap;">
+                        <div style="font-weight:800; font-size:17px; letter-spacing:0.3px; margin-top:2px; white-space:nowrap;">
                             PONTEGGI
                         </div>
                     </div>
@@ -532,7 +539,6 @@
             </svg>`;
         }
 
-        // --- 2. I 101 BENI PREDEFINITI ---
         const DEFAULT_ITEMS = [
             "BARRE FILETTATE",
             "BARRA FILETTATA M14 + BULLONI",
@@ -710,7 +716,6 @@
             }
         }
 
-        // --- 3. GESTIONE LOGO AZIENDALE ---
         function renderLogos() {
             const headerBox = document.getElementById('header-logo-container');
             const settingsPreview = document.getElementById('settings-logo-preview');
@@ -748,7 +753,6 @@
             showToast('Ripristinato logo SVG ufficiale');
         }
 
-        // --- 4. NOTIFICHE & MODALE CONFERMA ---
         function showToast(msg, type = 'success') {
             const container = document.getElementById('toast-container');
             const el = document.createElement('div');
@@ -783,7 +787,6 @@
             confirmCallback = null;
         });
 
-        // --- 5. NAVIGAZIONE RAPIDA (PAGINA UNICA) ---
         function switchTab(tabName) {
             currentTab = tabName;
             if (tabName === 'preview') {
@@ -795,7 +798,6 @@
             }
         }
 
-        // --- 6. BINDING CAMPI ---
         const bindings = [
             ['mittente-nome', () => state.mittente.nome, v => state.mittente.nome = v],
             ['mittente-indirizzo', () => state.mittente.indirizzo, v => state.mittente.indirizzo = v],
@@ -833,7 +835,6 @@
             });
         }
 
-        // --- 7. RULLINO BENI ---
         function updateStats() {
             let rows = 0;
             let pieces = 0;
@@ -969,10 +970,6 @@
             showToast(`Voce aggiunta: ${name}`);
         }
 
-        function removeCustomItem(id) {
-            removeItem(id);
-        }
-
         function removeItem(id) {
             state.items = state.items.filter(i => i.id !== id);
             saveState();
@@ -1006,7 +1003,6 @@
             });
         }
 
-        // --- 8. ESPORTA / IMPORTA BOZZA JSON ---
         function exportDraftJSON() {
             try {
                 const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
@@ -1056,7 +1052,6 @@
             event.target.value = '';
         }
 
-        // --- 9. FIRME DIGITALI (CANVAS TOUCH/MOUSE) ---
         const sigControllers = {};
 
         function setupCanvas(key, canvasId) {
@@ -1146,7 +1141,6 @@
             if (notify) showToast(`Firma ${key} cancellata`);
         }
 
-        // --- 10. ANTEPRIMA E STAMPA A4 ---
         function formatDateIT(iso) {
             if (!iso) return '';
             const p = iso.split('-');
@@ -1185,7 +1179,7 @@
 
             let rowsHtml = '';
             if (onlySelected && totalPieces === 0) {
-                rowsHtml = `<tr><td colspan="6" style="text-align:center; padding:10px; font-size:9px; font-style:italic; border:0.5pt solid #333;">Nessun bene selezionato (quantità &gt; 0).</td></tr>`;
+                rowsHtml = `<tr><td colspan="6" style="text-align:center; padding:18px; font-size:11px; font-style:italic; border:0.6pt solid #333;">Nessun bene selezionato (quantità &gt; 0).</td></tr>`;
             } else {
                 for (let r = 0; r < maxRows; r++) {
                     const a = col1[r];
@@ -1196,13 +1190,13 @@
                     const qc = c && parseInt(c.qty, 10) > 0 ? c.qty : '';
 
                     rowsHtml += `
-                        <tr>
-                            <td class="qty-cell" style="width:5.5%; text-align:center; font-size:6.5px; font-weight:700; padding:1px 2px; border:0.5pt solid #333; line-height:1.1;">${qa}</td>
-                            <td class="desc-cell" style="width:27.8%; font-size:6px; padding:1px 2.5px; border:0.5pt solid #333; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${a ? escapeHtml(a.name) : ''}</td>
-                            <td class="qty-cell" style="width:5.5%; text-align:center; font-size:6.5px; font-weight:700; padding:1px 2px; border:0.5pt solid #333; line-height:1.1;">${qb}</td>
-                            <td class="desc-cell" style="width:27.8%; font-size:6px; padding:1px 2.5px; border:0.5pt solid #333; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${b ? escapeHtml(b.name) : ''}</td>
-                            <td class="qty-cell" style="width:5.5%; text-align:center; font-size:6.5px; font-weight:700; padding:1px 2px; border:0.5pt solid #333; line-height:1.1;">${qc}</td>
-                            <td class="desc-cell" style="width:27.9%; font-size:6px; padding:1px 2.5px; border:0.5pt solid #333; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c ? escapeHtml(c.name) : ''}</td>
+                        <tr style="height: 14.5px;">
+                            <td class="qty-cell" style="width:4.6%; height:14.5px; text-align:center; font-size:6.4px; font-weight:700; padding:0.5px 1px; border:0.5pt solid #333; line-height:1.05; vertical-align:middle; overflow:hidden;">${qa}</td>
+                            <td class="desc-cell" style="width:28.7%; height:14.5px; font-size:4.8px; letter-spacing:-0.25px; padding:0.5px 1.5px; border:0.5pt solid #333; line-height:1.05; white-space:nowrap; overflow:hidden; vertical-align:middle;">${a ? escapeHtml(a.name) : '&nbsp;'}</td>
+                            <td class="qty-cell" style="width:4.6%; height:14.5px; text-align:center; font-size:6.4px; font-weight:700; padding:0.5px 1px; border:0.5pt solid #333; line-height:1.05; vertical-align:middle; overflow:hidden;">${qb}</td>
+                            <td class="desc-cell" style="width:28.7%; height:14.5px; font-size:4.8px; letter-spacing:-0.25px; padding:0.5px 1.5px; border:0.5pt solid #333; line-height:1.05; white-space:nowrap; overflow:hidden; vertical-align:middle;">${b ? escapeHtml(b.name) : '&nbsp;'}</td>
+                            <td class="qty-cell" style="width:4.6%; height:14.5px; text-align:center; font-size:6.4px; font-weight:700; padding:0.5px 1px; border:0.5pt solid #333; line-height:1.05; vertical-align:middle; overflow:hidden;">${qc}</td>
+                            <td class="desc-cell" style="width:28.8%; height:14.5px; font-size:4.8px; letter-spacing:-0.25px; padding:0.5px 1.5px; border:0.5pt solid #333; line-height:1.05; white-space:nowrap; overflow:hidden; vertical-align:middle;">${c ? escapeHtml(c.name) : '&nbsp;'}</td>
                         </tr>
                     `;
                 }
@@ -1213,60 +1207,59 @@
                 : getOfficialLogoSVG('a4-large-mark');
 
             sheet.innerHTML = `
-                <div style="font-family: 'Inter', Arial, sans-serif; color:#000;">
-                    <!-- INTESTAZIONE A4 CON LOGO UFFICIALE ARANCIONE -->
-                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5pt solid #FF3B00; padding-bottom:3px; margin-bottom:3px; gap:8px;">
-                        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-                            ${a4LogoHtml}
+                <div class="a4-inner-flex" style="font-family: 'Inter', Arial, sans-serif; color:#000; display:flex; flex-direction:column; justify-content:flex-start; height:100%; width:100%;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5pt solid #FF3B00; padding-bottom:4px; margin-bottom:4px; gap:8px;">
+                            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                                ${a4LogoHtml}
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-size:13.5px; font-weight:800; color:#0f172a; line-height:1.1;">DOCUMENTO DI TRASPORTO</div>
+                                <div style="font-size:7px; color:#334155; margin-top:1px;">DPR 472 DEL 14-08-1996 - DPR 696 DEL 21-12-1996</div>
+                                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:3px; font-size:8.5px;">
+                                    <div><strong>N.</strong> ${escapeHtml(state.numero) || '_______'}</div>
+                                    <div><strong>DATA:</strong> ${formatDateIT(state.data) || '___/___/____'}</div>
+                                    <div><strong>ORA:</strong> ${escapeHtml(state.ora) || '___:___'}</div>
+                                </div>
+                            </div>
                         </div>
-                        <div style="text-align:right;">
-                            <div style="font-size:13px; font-weight:800; color:#0f172a; line-height:1.1;">DOCUMENTO DI TRASPORTO</div>
-                            <div style="font-size:6.5px; color:#334155; margin-top:1px;">DPR 472 DEL 14-08-1996 - DPR 696 DEL 21-12-1996</div>
-                            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:2px; font-size:8px;">
-                                <div><strong>N.</strong> ${escapeHtml(state.numero) || '_______'}</div>
-                                <div><strong>DATA:</strong> ${formatDateIT(state.data) || '___/___/____'}</div>
-                                <div><strong>ORA:</strong> ${escapeHtml(state.ora) || '___:___'}</div>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-bottom:4px;">
+                            <div style="border:0.5pt solid #333; padding:3px 5px; min-height:28px;">
+                                <div style="font-size:6.5px; font-weight:800; color:#FF3B00;">DESTINATARIO:</div>
+                                <div style="font-size:8.5px; font-weight:600; white-space:pre-wrap; line-height:1.2;">${escapeHtml(state.destinatario)}</div>
+                            </div>
+                            <div style="border:0.5pt solid #333; padding:3px 5px; min-height:28px;">
+                                <div style="font-size:6.5px; font-weight:800; color:#FF3B00;">LUOGO DESTINAZIONE:</div>
+                                <div style="font-size:8.5px; font-weight:600; line-height:1.2;">${escapeHtml(state.luogoDest)}</div>
+                            </div>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 1.3fr 0.8fr 1fr; gap:4px; margin-bottom:5px;">
+                            <div style="border:0.5pt solid #333; padding:2.5px 5px;">
+                                <div style="font-size:6.5px; font-weight:800; color:#FF3B00;">LUOGO PROVENIENZA:</div>
+                                <div style="font-size:8px;">${escapeHtml(state.luogoProv)}</div>
+                            </div>
+                            <div style="border:0.5pt solid #333; padding:2.5px 5px;">
+                                <div style="font-size:6.5px; font-weight:800; color:#FF3B00;">TRASPORTO A CURA DI:</div>
+                                <div style="font-size:8px; font-weight:700;">${escapeHtml(state.trasportoCura)}</div>
+                            </div>
+                            <div style="border:0.5pt solid #333; padding:2.5px 5px;">
+                                <div style="font-size:6.5px; font-weight:800; color:#FF3B00;">CAUSALE DI TRASPORTO:</div>
+                                <div style="font-size:8px; font-weight:700;">${escapeHtml(state.causale)}</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- RIQUADRI DESTINATARIO / LUOGHI -->
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:3px; margin-bottom:3px;">
-                        <div style="border:0.5pt solid #333; padding:2.5px 4px; min-height:24px;">
-                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">DESTINATARIO:</div>
-                            <div style="font-size:8px; font-weight:600; white-space:pre-wrap; line-height:1.15;">${escapeHtml(state.destinatario)}</div>
-                        </div>
-                        <div style="border:0.5pt solid #333; padding:2.5px 4px; min-height:24px;">
-                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">LUOGO DESTINAZIONE:</div>
-                            <div style="font-size:8px; font-weight:600; line-height:1.15;">${escapeHtml(state.luogoDest)}</div>
-                        </div>
-                    </div>
-
-                    <div style="display:grid; grid-template-columns: 1.3fr 0.8fr 1fr; gap:3px; margin-bottom:3px;">
-                        <div style="border:0.5pt solid #333; padding:2px 4px;">
-                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">LUOGO PROVENIENZA:</div>
-                            <div style="font-size:7.5px;">${escapeHtml(state.luogoProv)}</div>
-                        </div>
-                        <div style="border:0.5pt solid #333; padding:2px 4px;">
-                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">TRASPORTO A CURA DI:</div>
-                            <div style="font-size:7.5px; font-weight:700;">${escapeHtml(state.trasportoCura)}</div>
-                        </div>
-                        <div style="border:0.5pt solid #333; padding:2px 4px;">
-                            <div style="font-size:6px; font-weight:800; color:#FF3B00;">CAUSALE DI TRASPORTO:</div>
-                            <div style="font-size:7.5px; font-weight:700;">${escapeHtml(state.causale)}</div>
-                        </div>
-                    </div>
-
-                    <!-- TABELLA 3 COLONNE ULTRA-COMPATTA -->
-                    <table class="print-table-3col" style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:3px;">
+                    <table class="print-table-3col" style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:6px;">
                         <thead>
-                            <tr style="background:#f1f5f9;">
-                                <th style="width:5.5%; font-size:6px; font-weight:800; padding:1.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
-                                <th style="width:27.8%; font-size:6px; font-weight:800; padding:1.5px 2.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
-                                <th style="width:5.5%; font-size:6px; font-weight:800; padding:1.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
-                                <th style="width:27.8%; font-size:6px; font-weight:800; padding:1.5px 2.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
-                                <th style="width:5.5%; font-size:6px; font-weight:800; padding:1.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
-                                <th style="width:27.9%; font-size:6px; font-weight:800; padding:1.5px 2.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
+                            <tr style="background:#f1f5f9; height:14.5px;">
+                                <th style="width:4.6%; font-size:5.8px; font-weight:800; padding:1px 0.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
+                                <th style="width:28.7%; font-size:5.8px; font-weight:800; padding:1px 1.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
+                                <th style="width:4.6%; font-size:5.8px; font-weight:800; padding:1px 0.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
+                                <th style="width:28.7%; font-size:5.8px; font-weight:800; padding:1px 1.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
+                                <th style="width:4.6%; font-size:5.8px; font-weight:800; padding:1px 0.5px; border:0.5pt solid #333; text-align:center;">Q.tà</th>
+                                <th style="width:28.8%; font-size:5.8px; font-weight:800; padding:1px 1.5px; border:0.5pt solid #333; text-align:left;">Descrizione articolo</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1274,35 +1267,36 @@
                         </tbody>
                     </table>
 
-                    <div style="display:flex; justify-content:space-between; font-size:7px; margin-bottom:3px;">
-                        <div><strong>TARGA MEZZI / CONDUCENTE:</strong> ${escapeHtml(state.targaConducente)}</div>
-                        <div><strong>TOTALE PEZZI:</strong> ${totalPieces}</div>
-                    </div>
-
-                    ${state.note ? `
-                        <div style="border:0.5pt solid #333; padding:2px 4px; margin-bottom:3px; font-size:7px;">
-                            <strong>NOTE:</strong> ${escapeHtml(state.note)}
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:7.5px; margin-bottom:4px;">
+                            <div><strong>TARGA MEZZI / CONDUCENTE:</strong> ${escapeHtml(state.targaConducente)}</div>
+                            <div><strong>TOTALE PEZZI:</strong> ${totalPieces}</div>
                         </div>
-                    ` : ''}
 
-                    <!-- PIEDE: DATI AZIENDALI + FIRME -->
-                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:3px;">
-                        <div style="border:0.5pt solid #333; padding:3px 4px; font-size:6.5px; line-height:1.2;">
-                            <div style="font-weight:800; color:#FF3B00;">${escapeHtml(state.mittente.nome)}</div>
-                            <div>${escapeHtml(state.mittente.indirizzo)}</div>
-                            <div>P.IVA ${escapeHtml(state.mittente.piva)}</div>
-                            <div>Tel. ${escapeHtml(state.mittente.tel)}</div>
-                        </div>
-                        <div style="border:0.5pt solid #333; padding:2.5px 4px; height:48px; display:flex; flex-direction:column; justify-content:space-between;">
-                            <div style="font-size:6px; font-weight:800;">FIRMA CONDUCENTE</div>
-                            <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                                ${state.sigConducente ? `<img src="${state.sigConducente}" alt="Firma Conducente" style="max-height:32px; max-width:100%; object-fit:contain;">` : ''}
+                        ${state.note ? `
+                            <div style="border:0.5pt solid #333; padding:2.5px 5px; margin-bottom:4px; font-size:7.5px;">
+                                <strong>NOTE:</strong> ${escapeHtml(state.note)}
                             </div>
-                        </div>
-                        <div style="border:0.5pt solid #333; padding:2.5px 4px; height:48px; display:flex; flex-direction:column; justify-content:space-between;">
-                            <div style="font-size:6px; font-weight:800;">FIRMA DESTINATARIO</div>
-                            <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                                ${state.sigDestinatario ? `<img src="${state.sigDestinatario}" alt="Firma Destinatario" style="max-height:32px; max-width:100%; object-fit:contain;">` : ''}
+                        ` : ''}
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:4px;">
+                            <div style="border:0.5pt solid #333; padding:4px 5px; font-size:7px; line-height:1.25;">
+                                <div style="font-weight:800; color:#FF3B00;">${escapeHtml(state.mittente.nome)}</div>
+                                <div>${escapeHtml(state.mittente.indirizzo)}</div>
+                                <div>P.IVA ${escapeHtml(state.mittente.piva)}</div>
+                                <div>Tel. ${escapeHtml(state.mittente.tel)}</div>
+                            </div>
+                            <div style="border:0.5pt solid #333; padding:3px 5px; height:58px; display:flex; flex-direction:column; justify-content:space-between;">
+                                <div style="font-size:6.5px; font-weight:800;">FIRMA CONDUCENTE</div>
+                                <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                    ${state.sigConducente ? `<img src="${state.sigConducente}" alt="Firma Conducente" style="max-height:40px; max-width:100%; object-fit:contain;">` : ''}
+                                </div>
+                            </div>
+                            <div style="border:0.5pt solid #333; padding:3px 5px; height:58px; display:flex; flex-direction:column; justify-content:space-between;">
+                                <div style="font-size:6.5px; font-weight:800;">FIRMA DESTINATARIO</div>
+                                <div style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                    ${state.sigDestinatario ? `<img src="${state.sigDestinatario}" alt="Firma Destinatario" style="max-height:40px; max-width:100%; object-fit:contain;">` : ''}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1310,7 +1304,6 @@
             `;
         }
 
-        // --- 11. INIZIALIZZAZIONE ---
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
             syncInputsFromState();
